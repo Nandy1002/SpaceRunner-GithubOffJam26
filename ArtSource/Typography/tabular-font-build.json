@@ -1,0 +1,21 @@
+{
+  "source": "Assets\\Graphics\\Fonts\\Barlow-Medium.ttf",
+  "source_sha256": "f8906f762cb73dca441da034bc363b2d8e2e68bc10d5c05e58717646c20cc4b4",
+  "official_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/Barlow-Medium.ttf",
+  "output": "Assets\\Graphics\\Fonts\\StationBarlow-Tabular.ttf",
+  "output_sha256": "5c6cccdf72e21da85c41c8ba22700d6c1d5e973b752c9e1facc875609503acf7",
+  "modification": "Unicode 0-9 mapped to original Barlow GSUB tnum glyphs; derivative names and checksums updated. Outlines unchanged.",
+  "digit_advances": {
+    "0": 533,
+    "1": 533,
+    "2": 533,
+    "3": 533,
+    "4": 533,
+    "5": 533,
+    "6": 533,
+    "7": 533,
+    "8": 533,
+    "9": 533
+  },
+  "license": "SIL OFL 1.1; Assets/StreamingAssets/ThirdPartyNotices/Fonts/Barlow-OFL.txt"
+}

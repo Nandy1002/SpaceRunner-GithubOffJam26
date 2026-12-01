@@ -18,7 +18,7 @@ namespace SpaceRunner.Combat
         }
         private void Refresh()
         {
-            label.text = $"HEALTH  {health.Current} / {health.Maximum}";
+            label.text = health.Current + "  <size=22><color=#B8C3C9>health</color></size>";
             bar.maxValue = health.Maximum;
             bar.SetValueWithoutNotify(health.Current);
         }

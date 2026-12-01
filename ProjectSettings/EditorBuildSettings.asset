@@ -6,9 +6,48 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Scenes/Campaign/MainMenu.unity
+    guid: 8cbbc1ad01804a84198f473d39c9e146
+  - enabled: 1
+<<<<<<< Updated upstream
+=======
+    path: Assets/_Scenes/TutorialGreybox.unity
+    guid: 9921eab24aab46f44b026e010d304d8d
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level01_DockingApproach.unity
+    guid: 78b145870d09266419f87598376dfb7d
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level02_ServiceSpine.unity
+    guid: 87cc9e3d25b7d5640afda806866f7717
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level03_GravityFoundry.unity
+    guid: 8119919b8b554634192643d6af25f02c
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level04_OverheadTransit.unity
+    guid: 75b128032162f2a4eaf61537886dfae5
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level05_SecurityCrossfire.unity
+    guid: 158737cf49d22f249b5c5f88aed54186
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level06_MaintenancePursuit.unity
+    guid: 2c8638140e789924e9ae1bbc566d1fe8
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level07_ArrayTraversal.unity
+    guid: 8e202eb7f9b281d40b6d745a30e80add
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level08_ReactorRelay.unity
+    guid: 47901f32a664e3a45872c5b1b1d67927
+  - enabled: 1
+    path: Assets/_Scenes/Campaign/Level09_LastDeparture.unity
+    guid: 61171dd630e6ad14bb0c836e65b14513
+  - enabled: 1
     path: Assets/_Scenes/WatchPrototype.unity
     guid: 3f06396f6e675a89bc011e1abf82a3b4
   - enabled: 1
+    path: Assets/_Scenes/PrototypeScene.unity
+    guid: c7f1a308b29c4883bb17f8a7e04ef301
+  - enabled: 1
+>>>>>>> Stashed changes
     path: Assets/_Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

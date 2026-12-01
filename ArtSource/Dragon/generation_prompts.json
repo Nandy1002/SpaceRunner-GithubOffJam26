@@ -1,0 +1,147 @@
+{
+  "method": "Built-in image generation",
+  "date": "2026-11-14",
+  "approved_reference": "dragon_cutpaper_preview_v3.png",
+  "reference_aliases": {
+    "approved": "dragon_cutpaper_preview_v3.png",
+    "head": "dragon_head.png",
+    "jaw": "dragon_jaw.png",
+    "flame": "fx_flame_jet.png"
+  },
+  "mouth_revision": "Separate upper head, lower jaw, and mouth interior with tongue. Replaces the old two-frame head/roar approach.",
+  "assets": [
+    {
+      "file": "dragon_head.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: dragon_head.png\nONLY THE UPPER HEAD, WITH THE ENTIRE LOWER JAW REMOVED. Square PNG canvas, exactly 1024 by 1024 pixels. This is the fixed upper layer of an animated hinged mouth. Strict profile facing LEFT. Preserve the approved long rectangular crimson UPPER snout, squared small nostril, narrow yellow slit-pupil eye, straight angular brow, two long backward-sweeping cream polygon horns and large angular burgundy cheek plates. Include 3 small cream upper teeth pointing DOWN from the bottom of the upper snout.\nIMPORTANT: the upper snout's horizontal lower edge is its gumline; everything below it at the front must be EMPTY TRANSPARENCY except those few upper teeth. There must be NO lower jaw, NO chin, NO second horizontal red strip beneath teeth, NO tongue, NO inner mouth, NO fire. The separate lower jaw will be generated afterward. The mouth gap is open underneath the upper teeth.\nKeep head geometry approximately within x=90..930, y=80..700. The upper gumline runs from roughly (95,560) to (590,560). At the back RIGHT, the crimson cheek and short rounded neck attachment reach to roughly x=850 and y=650. The future jaw rotation pivot is beneath the cheek around (620,585), with opaque cheek overlap hiding the pivot. Leave the bottom quarter fully empty for lower-jaw animation. All horns and snout tips fit inside the canvas.\nDo not include neck, body, wing, legs or tail. In particular remove white remnants around or between horns: those gaps are genuine alpha-zero transparency. Opaque paper shapes and a clean single antialiased edge.",
+      "references": [
+        "approved"
+      ],
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "actual_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "dragon_body.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: dragon_body.png\nONLY BODY + FOUR LEGS + TAIL. Landscape canvas exactly 1536 x 1024 pixels. Strict profile facing LEFT. Remove the entire head, long neck and BOTH wings from the attached design; do not leave a wing root sticking up. Preserve the broad blocky wine-red torso, nearly horizontal back with triangular spines, straight belly with broad orange-tan panel shapes, thick rectangular and trapezoid legs, squared feet with cream wedge claws. Two near legs bright crimson, two far legs darker and peeking from behind. Long angular tail extends RIGHT and bends slightly upward to a broad spade tip. At front LEFT shoulder end, add a broad short crimson neck-attachment stump with subtly rounded corners, without an upright long neck. All four feet stand on the same invisible horizontal baseline near y=900. Keep the complete tail and all feet inside the image with 65px margin. Broad substantial adult body, no round sausage torso, no circular joint pins.",
+      "references": [
+        "approved"
+      ],
+      "requested_size": [
+        1536,
+        1024
+      ],
+      "actual_size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "dragon_wing.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: dragon_wing.png\nONLY ONE OPEN WING. Landscape canvas exactly 1536 x 1024 pixels. Match the attached approved dragon's angular wing: broad wine-red membrane sections, a straight dark burgundy leading spar and two or three long straight dark finger strips, angular trailing-edge notches, large flat uninterrupted polygon shapes. Wing root is a short rounded attachment tab near bottom LEFT at about (200,830); the wing fans UP and RIGHT across the canvas. Include small cream wedge claws at the joints as specified in the original asset brief. Keep every point fully visible with 65px clear margin. No body, no neck, no head, no second wing, no tail. Do not add scalloped round arches, 3D folds, glows or a drop shadow.",
+      "references": [
+        "approved"
+      ],
+      "requested_size": [
+        1536,
+        1024
+      ],
+      "actual_size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "dragon_neck.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: dragon_neck.png\nONLY ONE REPEATABLE NECK SEGMENT. Square canvas exactly 1024 x 1024 pixels. One horizontal short thick crimson block, centered, about 70% of the canvas wide (x roughly 150..870). Broad straight top and bottom edges, softly rounded short ENDS on LEFT and RIGHT solely to allow identical segments to overlap in a chain; keep the overall form substantial and squared, not a curved long complete neck. A wide flat orange-tan belly band runs along the BOTTOM edge. Two or three small wine-red triangular ridge spikes along the TOP. No detailed scales. Strict flat side view. No head, horns, eyes, legs, wings or torso. Generous fully transparent room above and below; all components form one connected segment.",
+      "references": [
+        "approved"
+      ],
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "actual_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "fx_flame_jet.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: fx_flame_jet.png\nONLY ONE HORIZONTAL FIRE JET SPRITE. Landscape canvas exactly 1536 x 1024 pixels. Direction of travel is RIGHT to LEFT, to attach to the mouth of a dragon on the right. As required by the asset brief, its RIGHT end is broad and billowing, tapering into sharp licking points at the LEFT tip. A single connected broad flame silhouette made from three or four flat cut-paper layers: deep burnt-orange outer shape, bright orange middle, pale yellow core. Angular, stepped and zigzag cut contours with a few broad curves, matching the approved dragon's squared graphic language. The main jet spans approximately x=70..1466 and only y=350..674, vertically centered; transparent above and below. Add just a few separated tiny orange diamond-shaped sparks with adequate gap, all within the canvas. No dragon, no mouth, no smoke, no glow, no light rays, no gradients, no grain or external shadows. The reference supplies graphic style only, not objects or crimson color for this asset.",
+      "references": [
+        "approved"
+      ],
+      "requested_size": [
+        1536,
+        1024
+      ],
+      "actual_size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "fx_fireball.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: fx_fireball.png\nONLY ONE LEFT-FLYING FIREBALL SPRITE. Square canvas exactly 1024 x 1024 pixels. Match the attached fire jet's exact cut-paper palette and construction. A compact round-ish but angular many-sided ball of deep-orange outer flame, bright orange middle and pale-yellow core, approximately 45% of the canvas width. The heavier rounded front is on the LEFT; a SHORT trail of pointed cut-paper flame tongues flows out to the RIGHT behind it. Entire fireball plus short tail centered in canvas with generous clear margin. Broad simple solid-color paper shapes and sharp scissor-cut points. No long beam, no dragon, no text, no motion blur, no glow, no haze, no grain, no drop shadow. The reference supplies style and palette only.",
+      "references": [
+        "flame"
+      ],
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "actual_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "dragon_jaw.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: dragon_jaw.png\nONLY THE LOWER JAW, for the attached UPPER HEAD. The input is the finished upper-head layer, a square canvas. Keep EXACTLY the same square canvas, registration, pixel scale and anatomical position as that reference. Draw only the missing lower jaw in its CLOSED / REST position; all of the input head itself must be absent (transparent) from this output.\nThe reference upper gumline lies at approximately 60.5% of canvas height. Put the lower jaw's straight horizontal TOP edge on that line. Its squared LEFT chin tip starts at 7.5% canvas width, and its RIGHT hinge ends at 58% canvas width. Flat angular crimson-red slab of lower jaw, roughly 51% canvas width long and 8% canvas height thick, with a slightly clipped front corner. Add a short broad subtly rounded attachment end at the RIGHT around (56% width, 64% height), extending under the cheek of the separately drawn head. This right end is the jaw rotation pivot; hideable joint overlap, no visible pin or circle.\nDeep wine-red flat lip strip along the top edge; a narrow angular red tongue can be left for the separate mouth-inner layer. Do NOT draw teeth on this layer, because the upper teeth are on the upper-head layer and must overlap in front of this jaw at rest.\nKeep the jaw in the lower-middle part of the same canvas, not centered/enlarged to fill the frame. The whole area above y=60% is empty transparent space. Everything except this one lower-jaw slab is empty transparent space. No head, upper snout, eye, horns, neck, wings, torso, flames or mouth cavity.\nMatch the source's flat red and burgundy cut-paper shapes precisely; no grain, no glow, no white border, no shadow.",
+      "references": [
+        "head"
+      ],
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "actual_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "dragon_mouth_inner.png",
+      "prompt": "Use case: stylized-concept. Production sprite for a 2.5D cut-paper theater game.\nREFERENCE ROLE: the attached dragon is the USER-APPROVED DESIGN. Preserve its squared rectangular snout, small narrow yellow eye, angular cream horns, broad boxy wine-red body, trapezoid limbs, orange-tan belly panels, sharp back spines and polygonal wing. Use this exact identity and straight-edged construction. No rounded cartoon redesign.\nSTYLE: big clean flat colored-paper cutouts, long straight cuts, angular corners, rectangular and trapezoidal masses. Predominantly solid matte crimson, burgundy, orange-tan, cream, small yellow accents; no green. Dark definition comes from clean boundaries between colored shapes, not a heavy black cartoon outline. Only concealed attachment stumps may be rounded for rotation overlap.\nPRODUCTION CLEANUP: remove the reference's surface grain, cast shadows, overlap shadows, bevel shading and any white background. Flat color separation expresses the paper layers. NO paper grain, fibers, speckles, texture noise, fuzzy edges, vignette, glow, halo, shadow outside the silhouette, white sticker border or extra backdrop. No 3D lighting. No text, no watermark.\nTRANSPARENCY: true RGBA PNG with actual transparent alpha. Empty canvas exactly alpha 0, solid paper interiors alpha 255, with a thin clean antialiased silhouette. Not an opaque white/black background or printed checkerboard. Fully opaque colored paper; no translucent washed-out body parts. Leave a clear transparent margin around the complete isolated asset. Only the specified asset, no design sheet, no extra views.\nASSET: dragon_mouth_inner.png\nONLY THE INSIDE OF THE OPEN MOUTH WITH TONGUE, a separate BACK layer for the attached upper head and attached lower jaw. Input image 1 is the upper-head layer; input image 2 is its closed-position lower jaw. Keep the exact same square canvas and scale as both inputs. Everything except the mouth-interior shape is fully transparent.\nMake one clean dark WINE / BURGUNDY flat cut-paper wedge representing the gap when the lower jaw rotates down 30 degrees from its right hinge. Registration in normalized canvas coordinates: the wedge's TOP edge runs horizontally from (8.5%,60.4%) to (53%,60.4%); its RIGHT hinge vertex is at about (56%,64%); its LOWER LEFT boundary ends around (18%,86%). The resulting angular triangular fan fills the open mouth below the upper teeth and above the lowered jaw. Behind the cheek at the RIGHT it extends a little for overlap.\nInside this dark burgundy wedge, add a narrow angular RED tongue following its lower edge, pointing toward LEFT, and a restrained flat ORANGE throat patch near the RIGHT hinge to suggest fire building. All colored tongue/throat shapes must be CONTAINED WITHIN the dark mouth wedge. This is solid layered paper color, no emitted light, no gradient glow.\nDo not draw the head, snout, eye, horns, teeth, red external jaw slab, neck, body or fireball. These are separate supplied layers and MUST NOT appear in this output. Preserve transparent empty space across the whole upper 60% of the square and outside the mouth wedge. No enlarged centered mouth symbol. No white background, border, cast shadows, grain or loose debris.",
+      "references": [
+        "head",
+        "jaw"
+      ],
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "actual_size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "file": "dragon_sheet.png",
+      "prompt": "Use case: stylized-concept. Updated DESIGN REFERENCE SHEET for the user-approved blocky cut-paper dragon. Exactly 1536 x 1024 landscape canvas, SOLID WHITE opaque background. No text or labels.\n\nINPUTS: Image 1 is the approved full-body design and primary silhouette reference. Image 2 is the finished head / upper-jaw sprite. Image 3 is the finished detached lower jaw. Image 4 is the finished body-and-legs-and-tail sprite. Image 5 is the finished wing sprite. Preserve their mature angular proportions, small eye, long squared snout, sharp cream polygon horns, broad flat crimson/wine paper cut shapes, orange-tan rectangular belly panels and squared legs. No round cartoon redesign.\n\nLAYOUT: upper 60% of sheet: ONE complete assembled dragon in strict side profile FACING LEFT, standing on all four feet, long tail to the right, wine-red angular bat wing raised. Keep the assembled head and jaw closed. Maintain generous white margin around the full creature.\nLower 40%: a neatly spaced row of SIX separate pieces, clean empty white space between each:\n1) the UPPER head with upper snout, eye, angular horns, cheek and small upper teeth; lower jaw absent.\n2) the simple detached straight crimson LOWER JAW slab.\n3) a small dark burgundy triangular inner-mouth layer containing a red angular tongue and restrained orange throat shape.\n4) ONE horizontal crimson neck block with orange-tan belly stripe, three triangular back spines and short rounded overlapping ends.\n5) body with four legs and tail, NO head, NO neck, NO wings.\n6) ONE detached angular wine-red wing.\nThe lower pieces are construction references; do not repeat the full assembled dragon below.\nSTYLE: broad solid flat cut-paper shapes, crisp long straight cuts, small intentional irregular corners, restrained 2D overlaps. No heavy black outlines, no grain, no texture overlay, no drop shadows or overlap shadows, no white sticker border, no 3D volume. Plain white background. Absolutely no green. No fire effects, scenery, text, captions or watermark.",
+      "references": [
+        "C:\\Users\\上弦月夜\\Documents\\GitHub\\SpaceRunner-GithubOffJam26\\ArtSource\\Dragon\\dragon_cutpaper_preview_v3.png",
+        "C:\\Users\\上弦月夜\\Documents\\GitHub\\SpaceRunner-GithubOffJam26\\ArtSource\\Dragon\\dragon_head.png",
+        "C:\\Users\\上弦月夜\\Documents\\GitHub\\SpaceRunner-GithubOffJam26\\ArtSource\\Dragon\\dragon_jaw.png",
+        "C:\\Users\\上弦月夜\\Documents\\GitHub\\SpaceRunner-GithubOffJam26\\ArtSource\\Dragon\\dragon_body.png",
+        "C:\\Users\\上弦月夜\\Documents\\GitHub\\SpaceRunner-GithubOffJam26\\ArtSource\\Dragon\\dragon_wing.png"
+      ]
+    }
+  ]
+}
+

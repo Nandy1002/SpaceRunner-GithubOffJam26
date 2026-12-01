@@ -57,9 +57,9 @@ namespace SpaceRunner.Tests
         }
 
         [UnityTest]
-        public IEnumerator ROpensAndClosesWhileTimeScaleIsZero()
+        public IEnumerator EscapeOpensAndClosesWhileTimeScaleIsZero()
         {
-            yield return PressR();
+            yield return PressEscape();
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.That(prototype.Watch.State.Phase, Is.EqualTo(WatchPhase.Open));
             Assert.That(prototype.WatchMenu.IsVisible, Is.True);
@@ -84,7 +84,7 @@ namespace SpaceRunner.Tests
             Assert.That(Quaternion.Angle(beacon.rotation, rotation), Is.LessThan(0.01f));
             Assert.That(Vector3.Distance(motor.position, position), Is.LessThan(0.001f));
             Assert.That(Quaternion.Angle(Camera.main.transform.rotation, viewRotation), Is.LessThan(0.01f));
-            yield return PressR();
+            yield return PressEscape();
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.That(prototype.Watch.State.Phase, Is.EqualTo(WatchPhase.Closed));
             Assert.That(Time.timeScale, Is.EqualTo(1));
@@ -93,6 +93,27 @@ namespace SpaceRunner.Tests
             foreach (var canvas in arm.GetComponentsInChildren<Canvas>())
                 Assert.That(canvas.enabled, Is.True);
             Assert.That(prototype.Session.CanControlPlayer, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator RNoLongerOpensTheWatchAndEscapeCancelsConfirmationOnce()
+        {
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.R));
+            yield return null; yield return null;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return null;
+            Assert.That(prototype.Watch.State.Phase, Is.EqualTo(WatchPhase.Closed));
+            yield return PressEscape();
+            yield return new WaitForSecondsRealtime(.8f);
+            FindButton(prototype.WatchMenu.transform, "End Run").onClick.Invoke();
+            yield return PressEscape();
+            yield return null;
+            Assert.That(prototype.Session.IsPlaying, Is.True);
+            Assert.That(prototype.Watch.State.Phase, Is.EqualTo(WatchPhase.Open));
+            Assert.That(FindButton(prototype.WatchMenu.transform, "Confirm").gameObject.activeInHierarchy, Is.False);
+            yield return PressEscape();
+            yield return new WaitForSecondsRealtime(.8f);
+            Assert.That(prototype.Watch.State.Phase, Is.EqualTo(WatchPhase.Closed));
         }
 
         [UnityTest]
@@ -165,39 +186,41 @@ namespace SpaceRunner.Tests
         }
 
         [UnityTest]
-        public IEnumerator TabKeepsGravitySelectionAndRTemporarilyBlocksIt()
+        public IEnumerator TabFlipsGravityAndTheWatchBlocksIt()
         {
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
             yield return null; yield return null;
-            Assert.That(prototype.Watch.State.Phase, Is.EqualTo(WatchPhase.Closed));
-            Assert.That(prototype.System.GravityMenu.GetComponent<CanvasGroup>().alpha, Is.EqualTo(1));
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab, Key.R));
-            yield return null;
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
-            yield return new WaitForSecondsRealtime(0.8f);
-            Assert.That(prototype.WatchMenu.IsVisible, Is.True);
-            Assert.That(prototype.System.GravityMenu.GetComponent<CanvasGroup>().alpha, Is.Zero);
-            Assert.That(InputManager.Instance.GravitySelectionBlocked, Is.True);
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-            yield return PressR();
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.That(prototype.System.GravityMenu.GetComponent<CanvasGroup>().alpha, Is.Zero, "Tab flips directly; no wheel.");
+            Assert.That(Physics.gravity.y, Is.GreaterThan(9), "First Tab flips onto the ceiling.");
+            yield return PressEscape();
             yield return new WaitForSecondsRealtime(0.8f);
+            Assert.That(InputManager.Instance.GravitySelectionBlocked, Is.True);
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
             yield return null; yield return null;
-            Assert.That(prototype.System.GravityMenu.GetComponent<CanvasGroup>().alpha, Is.EqualTo(1));
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return null;
+            Assert.That(Physics.gravity.y, Is.GreaterThan(9), "Tab is ignored while the watch is open.");
+            yield return PressEscape();
+            yield return new WaitForSecondsRealtime(0.8f);
+            Assert.That(Time.timeScale, Is.EqualTo(1f));
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
+            yield return null; yield return null;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.That(Physics.gravity.y, Is.LessThan(-9), "Second Tab flips back to the floor.");
         }
 
         [UnityTest]
-        public IEnumerator GravitySelectionStillWorksAndWatchFollowsAnInvertedPlayer()
+        public IEnumerator WatchFollowsAnInvertedPlayerAndNewRunsResetGravity()
         {
-            var border = (RectTransform)prototype.System.GravityMenu.transform.Find("Selection Border");
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Tab));
-            InputSystem.QueueStateEvent(mouse, new MouseState { position = RectTransformUtility.WorldToScreenPoint(null, border.TransformPoint(new Vector3(0, 145, 0))) });
             yield return null; yield return null;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             yield return new WaitForSecondsRealtime(0.6f);
-            Assert.That(prototype.System.GravityMenu.SelectedGravityIndex, Is.EqualTo(4));
             Assert.That(Physics.gravity.y, Is.GreaterThan(9));
-            yield return PressR();
+            yield return PressEscape();
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.That(prototype.System.Rig.Focus.IsExpanded, Is.True);
             var button = FindButton(prototype.WatchMenu.transform, "Resume");
@@ -220,9 +243,9 @@ namespace SpaceRunner.Tests
             Assert.That(Time.timeScale, Is.EqualTo(1));
         }
 
-        private IEnumerator PressR()
+        private IEnumerator PressEscape()
         {
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.R));
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Escape));
             yield return null;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             yield return null;

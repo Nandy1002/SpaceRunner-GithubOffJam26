@@ -1,0 +1,23 @@
+Use case: stylized-concept. Create a revised full-body knight actor for the paper-cut game. This revision must combine TWO independent requirements: NORMAL HUMAN PROPORTIONS AND RESTRAINED EXPRESSION, plus STRONG VISIBLE SCISSOR-CUT ANGULAR GEOMETRY.
+
+REFERENCE ROLES:
+Image 1 (the approved dragon): EXACT visual construction reference. Copy its bold straight-cut silhouette, obvious corners, broad flat paper components, crisp color boundaries and clear simple assembly.
+Image 2 (the understated knight): costume, pose and adult body-proportion reference. Keep these normal proportions and quiet standing posture, but rebuild every shape with the obvious angular cut-paper geometry of image 1. Do not copy image 2's smooth round contours or painterly shading.
+
+Canvas: white background, 1024 x 1536 portrait. ONE whole human knight, strict SIDE PROFILE facing RIGHT, about 7 heads tall, all extremities comfortably inside the page. Neutral upright standing pose, arms lowered naturally, small calm facial features.
+Costume: silver-gray cardboard breastplate, cream tunic and sleeves, red tabard with a modest flat gold sun emblem partly visible at the right-facing front, close-fitting gray helmet with a small raised visor, short RED feather tuft, simple brown boots, plain wooden prop sword painted gray with a small gold crossguard held down beside the leg. No green.
+
+CRITICAL CUT-PAPER GEOMETRY:
+- Helmet: an unmistakable irregular HEXAGON or chamfered box silhouette, made of 2 or 3 large flat gray cutouts. Flat top, straight diagonal forehead/back edges, visible hard corners. No dome, curved bowl or rounded metal helmet.
+- Head: normal-sized face represented by ONE broad skin-colored polygon, with straight forehead, a small clipped triangular nose, normal-size angular jaw, a short straight mouth and tiny eye mark. Keep a quiet ordinary face. No huge chin or comic expression.
+- Shoulder cap: a short TRAPEZOID with straight horizontal lower edge and diagonal corners. Breastplate: a broad RECTANGLE or trapezoid, not a bulging chest.
+- Sleeve and forearm: simple long quadrilateral paper pieces with 2 or 3 clean directional changes, no softly modeled cylinder. Hand: a small simple polygon mitten with only a few finger cuts.
+- Tunic/tabard: long flat cut rectangles with clearly cut diagonal bottom tips. Fold accents, if needed, are one or two large darker paper strips with HARD edges.
+- Legs: simple long straight-edged polygon segments, slight purposeful angle at the knee, no smooth organic bulges. Boots: squared toes, straight soles, rectangular shafts and clipped corners, not rounded shoes.
+- Plume: 3 short angular red cut-paper feathers, modest in size. Sword: a single straight-edged gray blade with a simple angular point and rectangular hilt.
+- Every main silhouette is built from a SMALL number of long STRAIGHT cuts and deliberate corners. The person must visibly look assembled from a small set of cut paper pieces even at thumbnail size.
+
+RENDERING:
+Entirely FLAT 2D paper collage. Use solid matte color fills with at most one additional flat shade per component. Paper assembly is read from overlap and color boundaries. NO soft gradient, round volume, painted anatomical modeling, highlights, 3D folds, beveled paper, cast/overlap shadow, paper grain, texture, speckles or smooth airbrushed shading. NO heavy ink outline. Sharp clean scissor-cut boundaries with subtle hand-cut asymmetry. Shape geometry carries the paper style.
+Keep HUMAN ANATOMY, head size, small props and expression subdued while preserving STRONG straight-edge cut-paper styling. No chibi, exaggerated cartoon, oversized helmet/plume/chin/hand/sword, hero pose, dramatic face or novelty accessory.
+No text, labels, watermark, border, extra pose or background objects.

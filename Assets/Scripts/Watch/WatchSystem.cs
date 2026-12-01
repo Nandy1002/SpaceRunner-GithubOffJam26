@@ -12,7 +12,7 @@ namespace SpaceRunner
         [SerializeField] private MainMenuView screenUIPrefab;
         [SerializeField] private GravityMenuBinding gravityMenuPrefab;
         [SerializeField] private bool pauseGameplayWhileWatchOpen = true;
-        [SerializeField] private string watchBinding = "<Keyboard>/r";
+        [SerializeField] private string watchBinding = "<Keyboard>/escape";
         public GameSession Session { get; private set; }
         public WatchController Controller { get; private set; }
         public WatchRig Rig { get; private set; }
@@ -53,6 +53,7 @@ namespace SpaceRunner
                 gravityUI = gravity.gameObject;
                 gravity.Initialize(player);
                 GravityMenu = gravity.Menu;
+                GravityMenu.TimeScaleHandler = Session.SetGravityWheelTimeScale;
             }
         }
         private void OnValidate() { if (Controller != null) Controller.PauseGameplayWhileOpen = pauseGameplayWhileWatchOpen; }

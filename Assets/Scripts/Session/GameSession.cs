@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace SpaceRunner
 {
-    public enum RunEndReason { None, ReturnedToMenu, PlayerDied }
+    public enum RunEndReason { None, ReturnedToMenu, PlayerDied, Completed }
 
     [DefaultExecutionOrder(-300)]
     public sealed class GameSession : MonoBehaviour
@@ -23,10 +23,13 @@ namespace SpaceRunner
         private bool ownsWorldPause;
         private CursorLockMode initialCursorLock;
         private bool initialCursorVisible;
+        private float timeMultiplier = 1;
+        private float baseFixedDeltaTime;
 
         private void Awake()
         {
             Timer = new RunTimer(Pause);
+            baseFixedDeltaTime = Time.fixedDeltaTime;
             initialCursorLock = Cursor.lockState;
             initialCursorVisible = Cursor.visible;
             Pause.Changed += ApplyPause;
@@ -36,11 +39,13 @@ namespace SpaceRunner
 
         private void Update() => Timer.Tick(Time.unscaledDeltaTime);
 
-        public void StartRun()
+        public void StartRun() => StartRunAt(0);
+
+        public void StartRunAt(double elapsedSeconds)
         {
             if (IsPlaying) return;
             LastEndReason = RunEndReason.None;
-            Timer.StartRun();
+            Timer.StartRun(elapsedSeconds);
             // Reset the player before releasing the menu's pause.
             RunChanged?.Invoke(true);
             menuPause?.Dispose();
@@ -67,7 +72,7 @@ namespace SpaceRunner
         {
             if (paused)
             {
-                previousTimeScale = Time.timeScale;
+                previousTimeScale = Time.timeScale / timeMultiplier;
                 previousAudioPause = AudioListener.pause;
                 ownsWorldPause = true;
                 Time.timeScale = 0;
@@ -80,9 +85,19 @@ namespace SpaceRunner
         private void RestoreWorld()
         {
             if (!ownsWorldPause) return;
-            Time.timeScale = previousTimeScale;
+            Time.timeScale = previousTimeScale * timeMultiplier;
             AudioListener.pause = previousAudioPause;
             ownsWorldPause = false;
+        }
+
+        // The gravity wheel requests slow motion; the session remains the sole owner of pause.
+        public void SetGravityWheelTimeScale(bool open, float multiplier)
+        {
+            if (this == null) return;
+            float baseScale = ownsWorldPause ? previousTimeScale : Time.timeScale / timeMultiplier;
+            timeMultiplier = open ? Mathf.Clamp(multiplier, 0.01f, 1f) : 1f;
+            Time.fixedDeltaTime = baseFixedDeltaTime * timeMultiplier;
+            Time.timeScale = Pause.IsPaused ? 0 : baseScale * timeMultiplier;
         }
 
         private void RefreshCursor()
@@ -114,6 +129,9 @@ namespace SpaceRunner
             Pause.Changed -= ApplyPause;
             PointerRequests.Changed -= OnPointerChanged;
             RestoreWorld();
+            Time.timeScale /= timeMultiplier;
+            timeMultiplier = 1;
+            Time.fixedDeltaTime = baseFixedDeltaTime;
             Cursor.lockState = initialCursorLock;
             Cursor.visible = initialCursorVisible;
         }

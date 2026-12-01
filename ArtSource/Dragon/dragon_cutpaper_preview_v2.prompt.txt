@@ -1,0 +1,23 @@
+Generation method: built-in image generation.
+Status: Style approval preview, not approved production artwork.
+Reference image: dragon_sheet.png
+Output: dragon_cutpaper_preview_v2.png
+Visual inspection: Clearer cut-paper construction; residual surface grain and overlap shading remain in this preview.
+
+Use case: stylized-concept / paper-cut character style exploration.
+Create ONE new approval preview of a complete red storybook dragon for a comedy 2.5D cut-paper theater game. Canvas 1536 x 1024, landscape 3:2. Plain solid white background. Only ONE assembled full-body dragon, no extra views, no loose parts, no labels.
+
+REFERENCE ROLE: The attached image defines the dragon's character identity, anatomy and palette ONLY. Redesign its visual construction into visibly scissor-cut colored-paper collage. The approved direction is strong handmade cut-paper shapes, broad flat colors, visibly separate overlapping component shapes and a flat articulated theater-puppet structure.
+
+CHARACTER TO KEEP: Strict side profile facing LEFT. Long crocodile-like crimson snout, a separate lower jaw with a closed mouth, several small cream triangular teeth, two backward-sweeping cream horns, one big yellow slit-pupil eye under a heavy red brow. Upright curved neck. A broad wine-red back, orange-tan belly plates, wine-red bat wings, thick legs with cream claws, long tail extending and curling toward the RIGHT with a spade tip. Comically proud and grumpy theatrical expression. Show the entire creature including tail, feet, horns and wings with comfortable white margins. All feet sit on one invisible horizontal baseline. Four legs: two near-side limbs, two slightly darker far-side limbs.
+
+CRITICAL VISUAL CONSTRUCTION:
+Every major form must read as a physically cut piece of thin colored cardstock laid flat and overlapped: one bold torso silhouette; separately cut head and lower jaw; neck formed from a few broad overlapping curved sections; separate thigh and foot shapes; big wing silhouettes assembled from a wine membrane shape with narrow dark-burgundy paper struts; the belly made of several SIMPLE, broad, separate orange-tan paper plates. Eye, brow, nostril, teeth, horns and back spikes are smaller applied cut-paper shapes.
+Use confident simplified contours with occasional small straight facets, asymmetric hand-scissor corners, and clean irregular arcs. Edges are deliberate hand-cut silhouettes, never torn, fuzzy, frayed or distressed.
+Color areas are predominantly SOLID FLAT MATTE COLOR. Use at most one or two restrained darker flat paper shapes to describe depth within each major part. Any gouache variation is extremely subtle and stays flat. A limited palette of crimson, brick red, wine, orange-tan, pale cream, yellow, dark burgundy.
+Dark definition comes from overlapping dark-burgundy shapes and very sparse thin cut-paper seams. Avoid uniform heavy ink outlines surrounding every shape. Clearly readable at small game-sprite size.
+The result should immediately look assembled from a small number of charming hand-cut paper shapes, with readable joint overlaps and an intentionally flat puppet silhouette.
+
+PRODUCTION CONSTRAINTS:
+No paper grain, fibers, texture noise, speckles or distressed surface. No cast shadows, no drop shadows, no ambient-occlusion halos, no white sticker border. No glossy surfaces, no dimensional bevels, no rounded volumetric shading, no smooth gradients, no 3D rendering. No detailed scale pattern. No photographic tabletop or paper tools. Absolutely no green anywhere. No text or watermark. Plain white background, matching the reference-sheet convention.
+

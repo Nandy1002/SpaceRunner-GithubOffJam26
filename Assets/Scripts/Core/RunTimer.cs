@@ -9,7 +9,13 @@ namespace SpaceRunner.Core
         public double ElapsedSeconds { get; private set; }
 
         public RunTimer(PauseState pause) => this.pause = pause;
-        public void StartRun() { ElapsedSeconds = 0; IsRunning = true; }
+        public void StartRun(double elapsedSeconds = 0)
+        {
+            if (elapsedSeconds < 0 || double.IsNaN(elapsedSeconds) || double.IsInfinity(elapsedSeconds))
+                throw new ArgumentOutOfRangeException(nameof(elapsedSeconds));
+            ElapsedSeconds = elapsedSeconds;
+            IsRunning = true;
+        }
         public void EndRun() => IsRunning = false;
 
         public void Tick(double seconds)

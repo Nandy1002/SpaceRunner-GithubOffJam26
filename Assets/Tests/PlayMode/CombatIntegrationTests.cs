@@ -55,18 +55,6 @@ namespace SpaceRunner.Tests
             Physics.SyncTransforms();
         }
         private void MoveTower(Vector3 position) { tower.transform.position = position; Physics.SyncTransforms(); }
-        private TowerProjectile AirShot()
-        {
-            MovePlayer(tower.transform.position + new Vector3(0, 2, -5));
-            var shot = tower.Fire();
-            Assert.That(shot, Is.Not.Null);
-            shot.transform.position = new Vector3(0, 40, 0);
-            shot.GetComponent<Rigidbody>().position = shot.transform.position;
-            shot.Launch(prototype.Session, prototype.Combat.PlayerTarget, tower, Vector3.up);
-            Physics.SyncTransforms();
-            return shot;
-        }
-
         [UnityTest]
         public IEnumerator SceneLayoutControlsSpawnsAndGeometrySurvivesRestart()
         {
@@ -96,7 +84,7 @@ namespace SpaceRunner.Tests
             health.TakeDamage(25);
             Assert.That(health.Current, Is.EqualTo(75));
             var hud = Object.FindFirstObjectByType<HealthHudView>();
-            Assert.That(hud.GetComponentInChildren<Text>().text, Is.EqualTo("HEALTH  75 / 100"));
+            Assert.That(hud.GetComponentInChildren<Text>().text, Does.StartWith("75 "));
             prototype.Watch.PauseGameplayWhileOpen = false;
             prototype.Watch.Toggle();
             yield return new WaitForSecondsRealtime(0.5f);
@@ -114,81 +102,71 @@ namespace SpaceRunner.Tests
             Assert.That(prototype.Session.Timer.ElapsedSeconds, Is.Zero);
         }
 
-        [UnityTest]
-        public IEnumerator TowerFiresOnlyInRangeAndProjectilesNeverHome()
+        private IEnumerator WaitForPhase(LaserPhase phase, float seconds)
         {
-            MovePlayer(new Vector3(-4, 2, -6));
-            tower.enabled = true;
-            yield return new WaitForSecondsRealtime(0.15f);
-            Assert.That(prototype.Combat.Encounter.GetComponentsInChildren<TowerProjectile>(), Is.Empty);
-            MovePlayer(new Vector3(-4, 2, 1));
-            yield return new WaitForSecondsRealtime(0.05f);
-            tower.enabled = false;
-            var shot = prototype.Combat.Encounter.GetComponentInChildren<TowerProjectile>();
-            Assert.That(shot, Is.Not.Null);
-            Vector3 direction = shot.Direction, origin = shot.transform.position;
-            MovePlayer(new Vector3(4, 2, 1));
-            yield return new WaitForSecondsRealtime(0.12f);
-            Assert.That(shot.Direction, Is.EqualTo(direction));
-            Assert.That(Vector3.Angle(shot.transform.position - origin, direction), Is.LessThan(0.1f));
-            MovePlayer(new Vector3(0, 2, -6));
-            tower.enabled = true;
-            yield return new WaitForSecondsRealtime(1.7f);
-            Assert.That(prototype.Combat.Encounter.GetComponentsInChildren<TowerProjectile>().All(existing => existing == shot), Is.True,
-                "Only the original missed bullet may remain; the out-of-range tower must not fire another.");
-            Assert.That(tower != null, Is.True);
+            float deadline = Time.realtimeSinceStartup + seconds;
+            while (tower.Phase != phase && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(tower.Phase, Is.EqualTo(phase));
         }
 
         [UnityTest]
-        public IEnumerator RangeExitStartsTenSecondsPauseFreezesAndReentryDoesNotRenew()
+        public IEnumerator LaserTracksLocksAndHitsOnlyInRange()
         {
-            var shot = AirShot();
-            yield return new WaitForSecondsRealtime(0.1f);
-            Assert.That(shot.ExpiryStarted, Is.False);
-            MovePlayer(new Vector3(0, 2, -6));
-            yield return new WaitForSecondsRealtime(0.05f);
-            Assert.That(shot.ExpiryStarted, Is.True);
-            Assert.That(shot.SecondsRemaining, Is.InRange(9.8f, 10f));
-            prototype.Watch.Toggle();
-            float remaining = shot.SecondsRemaining;
-            Vector3 position = shot.transform.position;
-            prototype.Combat.PlayerHealth.TakeDamage(25);
-            yield return new WaitForSecondsRealtime(0.3f);
-            Assert.That(shot.SecondsRemaining, Is.EqualTo(remaining));
-            Assert.That(shot.transform.position, Is.EqualTo(position));
-            Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(100));
-            prototype.Watch.PauseGameplayWhileOpen = false;
-            MovePlayer(tower.transform.position + new Vector3(0, 2, -5));
+            MoveTower(new Vector3(0, 0, 5));
+            MovePlayer(new Vector3(0, 2, 5 - tower.AttackRange - 6));
+            tower.enabled = true;
             yield return new WaitForSecondsRealtime(0.2f);
-            Assert.That(shot.SecondsRemaining, Is.LessThan(remaining));
-            Assert.That(shot.transform.position.y, Is.GreaterThan(position.y));
-            Time.timeScale = 10;
-            float deadline = Time.realtimeSinceStartup + 4;
-            while (shot != null && Time.realtimeSinceStartup < deadline) yield return null;
-            Assert.That(shot == null, Is.True);
-            Assert.That(tower != null, Is.True);
+            Assert.That(tower.Phase, Is.EqualTo(LaserPhase.Idle), "Out of range: the tower must not aim.");
+            MovePlayer(new Vector3(0, 2, 0));
+            yield return WaitForPhase(LaserPhase.Tracking, 0.5f);
+            Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(100), "Tracking is only a warning.");
+            yield return new WaitForSecondsRealtime(0.1f);
+            var hud = Object.FindFirstObjectByType<ThreatIndicatorHud>();
+            Assert.That(hud, Is.Not.Null);
+            Assert.That(hud.VisibleMarkers, Is.GreaterThanOrEqualTo(1), "A charging turret must show on the threat ring.");
+            var hitFrom = Vector3.zero;
+            prototype.Combat.PlayerTarget.HitFrom += source => hitFrom = source;
+            yield return WaitForPhase(LaserPhase.Locked, tower.ChargeTime + 0.3f);
+            yield return WaitForPhase(LaserPhase.Cooldown, tower.LockTime + 0.3f);
+            Assert.That(tower.ShotsFired, Is.EqualTo(1));
+            Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(100 - tower.Damage));
+            Assert.That(Vector3.Distance(hitFrom, tower.Position), Is.LessThan(0.5f), "The hit must report the turret as its source.");
         }
 
         [UnityTest]
-        public IEnumerator BulletDamagesOnceAndSolidWallBlocksIt()
+        public IEnumerator MovingDuringTheLockDodgesTheBeam()
+        {
+            MoveTower(new Vector3(0, 0, 5));
+            MovePlayer(new Vector3(0, 2, -4));
+            tower.enabled = true;
+            yield return WaitForPhase(LaserPhase.Locked, tower.ChargeTime + 0.8f);
+            MovePlayer(new Vector3(4.5f, 2, -4));
+            yield return WaitForPhase(LaserPhase.Cooldown, tower.LockTime + 0.3f);
+            Assert.That(tower.ShotsFired, Is.EqualTo(1));
+            Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(100), "Leaving the locked line must dodge the shot.");
+        }
+
+        [UnityTest]
+        public IEnumerator SolidCoverBlocksTheLaserAndPauseFreezesIt()
         {
             MoveTower(new Vector3(0, 0, 5));
             MovePlayer(new Vector3(0, 2, 0));
-            var shot = tower.Fire();
-            yield return new WaitForSecondsRealtime(0.6f);
-            Assert.That(shot == null, Is.True);
-            Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(75));
-            yield return new WaitForSecondsRealtime(0.1f);
-            Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(75));
-            prototype.Combat.PlayerHealth.ResetHealth();
             testWall = GameObject.CreatePrimitive(PrimitiveType.Cube);
             testWall.transform.position = new Vector3(0, 1.8f, 2.5f);
-            testWall.transform.localScale = new Vector3(3, 3, 0.05f);
+            testWall.transform.localScale = new Vector3(3, 4, 0.05f);
             testWall.layer = 7;
             Physics.SyncTransforms();
-            shot = tower.Fire();
-            yield return new WaitForSecondsRealtime(0.6f);
-            Assert.That(shot == null, Is.True);
+            tower.enabled = true;
+            yield return new WaitForSecondsRealtime(tower.ChargeTime + tower.LockTime + 0.3f);
+            Assert.That(tower.Phase, Is.EqualTo(LaserPhase.Idle), "No line of sight: the tower must not charge.");
+            Assert.That(tower.FireNow(), Is.False, "A forced shot must stop at the wall.");
+            Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(100));
+            testWall.SetActive(false);
+            Physics.SyncTransforms();
+            yield return WaitForPhase(LaserPhase.Tracking, 0.5f);
+            prototype.Watch.Toggle();
+            yield return new WaitForSecondsRealtime(tower.ChargeTime + tower.LockTime + 0.4f);
+            Assert.That(tower.Phase, Is.EqualTo(LaserPhase.Tracking), "Opening the watch must freeze the tower.");
             Assert.That(prototype.Combat.PlayerHealth.Current, Is.EqualTo(100));
         }
 
@@ -207,9 +185,21 @@ namespace SpaceRunner.Tests
             yield return new WaitForSecondsRealtime(0.3f);
             Assert.That(Vector3.Distance(position, melee.transform.position), Is.LessThan(0.01f));
             prototype.Watch.PauseGameplayWhileOpen = false;
-            yield return new WaitForSecondsRealtime(0.5f);
-            Assert.That(Vector3.Distance(position, melee.transform.position), Is.InRange(0.3f, 1.1f));
+            yield return new WaitForSecondsRealtime(0.25f);
+            Assert.That(Vector3.Distance(position, melee.transform.position), Is.GreaterThan(1f), "Pursuers must close in quickly.");
             Assert.That(prototype.Session.IsPlaying, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator PursuerRunsDownAStationaryPlayer()
+        {
+            MovePlayer(new Vector3(0, 2, 6));
+            melee.gameObject.SetActive(true);
+            var agent = melee.GetComponent<NavMeshAgent>();
+            Assert.That(agent.Warp(new Vector3(0, 0, 12)), Is.True);
+            float deadline = Time.realtimeSinceStartup + 4;
+            while (!prototype.Combat.PlayerHealth.IsDead && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(prototype.Combat.PlayerHealth.IsDead, Is.True, "A pursuer must reach a player who stands still.");
         }
 
         [UnityTest]

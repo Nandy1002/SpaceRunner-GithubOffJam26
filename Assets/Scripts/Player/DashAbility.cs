@@ -16,6 +16,7 @@ public class DashAbility : MonoBehaviour, IAbility
     private float currentDashSpeed;
     private Vector3 dashDirection;
     private PlayerStateEnum stateBeforeDash;
+    private float exitSpeed;
 
     public bool IsActive => isDashing;
 
@@ -47,10 +48,56 @@ public class DashAbility : MonoBehaviour, IAbility
 
         dashTimeRemaining -= Time.fixedDeltaTime;
 
+<<<<<<< Updated upstream
         Vector3 velocity = rb.linearVelocity;
         velocity.x = dashDirection.x * currentDashSpeed;
         velocity.z = dashDirection.z * currentDashSpeed;
         rb.linearVelocity = velocity;
+=======
+        // Obstacle sweep check before advancing to prevent wall penetration / clipping
+        if (playerCapsule != null)
+        {
+            Vector3 center = transform.TransformPoint(playerCapsule.center);
+            Vector3 scale = transform.lossyScale;
+            float radius = playerCapsule.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+            float halfHeight = Mathf.Max(0f, playerCapsule.height * Mathf.Abs(scale.y) * 0.5f - radius);
+            Vector3 capsuleUp = transform.up;
+            Vector3 point1 = center + capsuleUp * halfHeight;
+            Vector3 point2 = center - capsuleUp * halfHeight;
+            float castRadius = radius * 0.95f;
+
+            if (Physics.CapsuleCast(point1, point2, castRadius, dashDirection, out RaycastHit hit,
+                    stepDistance + 0.1f, obstacleLayerMask, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider != null && hit.transform != transform && !hit.transform.IsChildOf(transform))
+                {
+                    // Stop dash cleanly at the obstacle contact without penetrating
+                    float safeDistance = Mathf.Max(0f, hit.distance - 0.05f);
+                    rb.position += dashDirection * safeDistance;
+                    EndDash();
+
+                    // Strip any forward velocity into the wall
+                    Vector3 v = rb.linearVelocity;
+                    float velIntoWall = Vector3.Dot(v, dashDirection);
+                    if (velIntoWall > 0f)
+                    {
+                        v -= dashDirection * velIntoWall;
+                    }
+                    rb.linearVelocity = v;
+                    return;
+                }
+            }
+        }
+
+        // Clamp vertical velocity along gravity up so depenetration impulses cannot build up into a super jump
+        Vector3 verticalVel = Vector3.Project(rb.linearVelocity, gravityUp);
+        if (Vector3.Dot(verticalVel, gravityUp) > 0f)
+        {
+            verticalVel = Vector3.zero;
+        }
+
+        rb.linearVelocity = dashDirection * currentDashSpeed + verticalVel;
+>>>>>>> Stashed changes
 
         if (dashTimeRemaining <= 0f)
         {
@@ -73,6 +120,8 @@ public class DashAbility : MonoBehaviour, IAbility
         dashDirection = Vector3.ProjectOnPlane(dashDirection, Vector3.up).normalized;
         currentDashSpeed = dashDistance / dashDuration;
 
+        exitSpeed = Mathf.Max(Vector3.ProjectOnPlane(rb.linearVelocity, gravityUp).magnitude,
+            playerController != null ? playerController.walkSpeed : 0f);
         stateBeforeDash = playerState.GetCurrentState();
         isDashing = true;
         dashTimeRemaining = dashDuration;
@@ -94,7 +143,27 @@ public class DashAbility : MonoBehaviour, IAbility
         isDashing = false;
         dashTimeRemaining = 0f;
 
+<<<<<<< Updated upstream
         if (playerState.IsInState(PlayerStateEnum.Dashing))
+=======
+        // Ensure vertical velocity along gravity up is clamped so player does not launch into sky
+        Vector3 gravityUp = GravityUp;
+        Vector3 vert = Vector3.Project(rb.linearVelocity, gravityUp);
+        if (Vector3.Dot(vert, gravityUp) > 3f)
+        {
+            vert = gravityUp * 3f;
+        }
+
+        // Return to the pre-dash speed so air control does not carry the burst speed onward.
+        Vector3 horizontal = Vector3.ProjectOnPlane(rb.linearVelocity, gravityUp);
+        if (horizontal.magnitude > exitSpeed)
+        {
+            horizontal = horizontal.normalized * exitSpeed;
+        }
+        rb.linearVelocity = horizontal + vert;
+
+        if (playerState != null && playerState.IsInState(PlayerStateEnum.Dashing))
+>>>>>>> Stashed changes
         {
             playerState.SetCurrentState(stateBeforeDash);
         }
@@ -106,5 +175,6 @@ public class DashAbility : MonoBehaviour, IAbility
         {
             EndDash();
         }
+        cooldownRemaining = 0;
     }
 }

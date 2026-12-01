@@ -20,8 +20,18 @@ public class GravityChangerUI : MonoBehaviour
     private Vector3[] gravityImageOriginalScales;
     private int hoveredGravityIndex = -1;
     private int selectedGravityIndex = -1;
+<<<<<<< Updated upstream
+=======
+    private float flipCooldown;
+    private bool gravityWheelOpen;
+    private float previousTimeScale = 1f;
+    private float previousFixedDeltaTime = 0.02f;
+    private Animator[] wheelAnimators;
+    private AnimatorUpdateMode[] previousAnimatorUpdateModes;
+>>>>>>> Stashed changes
 
     public event Action<int> GravitySelected;
+    public Action<bool, float> TimeScaleHandler { get; set; }
 
     public int SelectedGravityIndex => selectedGravityIndex;
 
@@ -55,6 +65,28 @@ public class GravityChangerUI : MonoBehaviour
     void Update()
     {
         InputManager input = InputManager.Instance;
+<<<<<<< Updated upstream
+=======
+        if (input == null)
+        {
+            return;
+        }
+
+        if (!input.GravityWheelEnabled)
+        {
+            // Floor/ceiling only: each Tab press flips gravity to the opposite side.
+            SetVisible(false);
+            flipCooldown -= Time.unscaledDeltaTime;
+            if (input.TabPressedThisFrame && flipCooldown <= 0f)
+            {
+                flipCooldown = 0.25f;
+                selectedGravityIndex = 2;
+                GravitySelected?.Invoke(selectedGravityIndex);
+            }
+            return;
+        }
+
+>>>>>>> Stashed changes
         bool isVisible = input.TabHeld;
         SetVisible(isVisible);
 
@@ -120,9 +152,42 @@ public class GravityChangerUI : MonoBehaviour
 
     private void SetVisible(bool isVisible)
     {
+<<<<<<< Updated upstream
         canvasGroup.alpha = isVisible ? 1f : 0f;
         canvasGroup.interactable = isVisible;
         canvasGroup.blocksRaycasts = isVisible;
+=======
+        if (canvasGroup != null)
+        {
+            canvasGroup.alpha = isVisible ? 1f : 0f;
+            canvasGroup.interactable = isVisible;
+            canvasGroup.blocksRaycasts = isVisible;
+        }
+
+        if (isVisible && !gravityWheelOpen)
+        {
+            if (TimeScaleHandler != null) TimeScaleHandler(true, wheelOpenTimeScale);
+            else
+            {
+            previousTimeScale = Time.timeScale;
+            previousFixedDeltaTime = Time.fixedDeltaTime;
+            Time.timeScale = wheelOpenTimeScale;
+
+            float fixedDeltaScale = previousTimeScale > 0f
+                ? wheelOpenTimeScale / previousTimeScale
+                : wheelOpenTimeScale;
+            Time.fixedDeltaTime = previousFixedDeltaTime * fixedDeltaScale;
+            }
+            SetWheelAnimatorsUnscaled(true);
+        }
+        else if (!isVisible && gravityWheelOpen)
+        {
+            RestoreTimeScale();
+            SetWheelAnimatorsUnscaled(false);
+        }
+
+        gravityWheelOpen = isVisible;
+>>>>>>> Stashed changes
     }
     private int TrySelectGravityArea(Vector2 cursorScreenPosition)
     {
@@ -131,8 +196,43 @@ public class GravityChangerUI : MonoBehaviour
 
         for (int i = 0; i < gravityImages.Count; i++)
         {
+<<<<<<< Updated upstream
             Image gravityImage = gravityImages[i];
             if (gravityImage == null)
+=======
+            RestoreTimeScale();
+            SetWheelAnimatorsUnscaled(false);
+            gravityWheelOpen = false;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (gravityWheelOpen)
+        {
+            RestoreTimeScale();
+            gravityWheelOpen = false;
+        }
+    }
+
+    private void RestoreTimeScale()
+    {
+        if (TimeScaleHandler != null)
+        {
+            TimeScaleHandler(false, 1f);
+            return;
+        }
+        Time.timeScale = previousTimeScale;
+        Time.fixedDeltaTime = previousFixedDeltaTime;
+    }
+
+    private void SetWheelAnimatorsUnscaled(bool unscaled)
+    {
+        if (wheelAnimators == null) return;
+        for (int i = 0; i < wheelAnimators.Length; i++)
+        {
+            if (wheelAnimators[i] != null && i < previousAnimatorUpdateModes.Length)
+>>>>>>> Stashed changes
             {
                 continue;
             }

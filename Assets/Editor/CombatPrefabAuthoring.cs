@@ -20,8 +20,7 @@ namespace SpaceRunner.Editor
             Directory.CreateDirectory(Root);
             Directory.CreateDirectory("Assets/Prefabs/UI");
             Directory.CreateDirectory(Art);
-            AssetDatabase.Refresh();
-            CreateProjectile(); CreateTower(); CreateMelee(); CreateHud(); CreateSystem();
+            AssetDatabase.Refresh(); CreateTower(); CreateMelee(); CreateHud(); CreateSystem();
             BindMenuTitle();
             AssetDatabase.SaveAssets();
             Debug.Log("Combat prefabs ready: health, tower, straight projectiles and ground melee navigation.");
@@ -64,17 +63,6 @@ namespace SpaceRunner.Editor
             Object.DestroyImmediate(obj.GetComponent<Collider>());
             obj.GetComponent<Renderer>().sharedMaterial = material;
         }
-        private static void CreateProjectile()
-        {
-            if (Exists("TowerProjectile")) return;
-            var root = new GameObject("Tower Projectile") { layer = 2 };
-            var body = root.AddComponent<Rigidbody>(); body.isKinematic = true; body.useGravity = false;
-            var collider = root.AddComponent<SphereCollider>(); collider.radius = 0.12f; collider.isTrigger = true;
-            root.AddComponent<TowerProjectile>();
-            Shape("Visual - Replace Mesh", root.transform, PrimitiveType.Sphere, Vector3.zero, Vector3.one * 0.24f,
-                Material("Projectile", new Color(1, 0.65f, 0.16f)));
-            Save(root, "TowerProjectile");
-        }
         private static void CreateTower()
         {
             if (Exists("TriggerTower")) return;
@@ -90,7 +78,7 @@ namespace SpaceRunner.Editor
             Shape("Head - Replace Art", pivot, PrimitiveType.Cube, Vector3.zero, new Vector3(0.8f, 0.6f, 0.8f), material);
             Shape("Barrel - Replace Art", pivot, PrimitiveType.Cube, new Vector3(0, 0, 0.5f), new Vector3(0.2f, 0.2f, 0.6f), material);
             var muzzle = Child("Muzzle", pivot, new Vector3(0, 0, 0.85f));
-            Bind(tower, "aimPivot", pivot); Bind(tower, "muzzle", muzzle); Bind(tower, "projectilePrefab", Load<TowerProjectile>("TowerProjectile"));
+            Bind(tower, "aimPivot", pivot); Bind(tower, "muzzle", muzzle);
             Save(root, "TriggerTower");
         }
         private static void CreateMelee()
@@ -99,9 +87,9 @@ namespace SpaceRunner.Editor
             var root = new GameObject("Melee Enemy");
             var body = root.AddComponent<Rigidbody>(); body.isKinematic = true; body.useGravity = false;
             var collider = root.AddComponent<CapsuleCollider>(); collider.center = Vector3.up; collider.radius = 0.45f; collider.height = 2;
-            var agent = root.AddComponent<NavMeshAgent>(); agent.radius = 0.45f; agent.height = 2; agent.speed = 1.8f;
+            var agent = root.AddComponent<NavMeshAgent>(); agent.radius = 0.45f; agent.height = 2; agent.speed = 9f;
             agent.enabled = false; // Initialized after the level's navigation data is ready.
-            agent.acceleration = 6; agent.angularSpeed = 180; agent.stoppingDistance = 0.05f;
+            agent.acceleration = 40; agent.angularSpeed = 720; agent.stoppingDistance = 0.05f;
             var melee = root.AddComponent<MeleeEnemy>();
             var attack = Child("Contact Kill Volume", root.transform, Vector3.up);
             var contact = attack.gameObject.AddComponent<CapsuleCollider>(); contact.radius = 0.6f; contact.height = 2; contact.isTrigger = true;
@@ -116,6 +104,7 @@ namespace SpaceRunner.Editor
             rect.SetParent(parent, false); rect.anchoredPosition = position; rect.sizeDelta = size;
             return rect;
         }
+<<<<<<< Updated upstream
         private static void CreateHud()
         {
             if (Exists("HealthHUD")) return;
@@ -138,6 +127,121 @@ namespace SpaceRunner.Editor
             var view = root.gameObject.AddComponent<HealthHudView>();
             Bind(view, "label", text); Bind(view, "bar", bar); Bind(view, "group", group);
             Save(root.gameObject, "HealthHUD");
+=======
+        private static void BuildDashUI(Transform root)
+        {
+            var dashPanel = Rect("Dash", root, new Vector2(-60, 60), new Vector2(80, 80));
+            dashPanel.anchorMin = dashPanel.anchorMax = dashPanel.pivot = new Vector2(1, 0);
+
+            var dialSprite = LoadSprite("Assets/Graphics/Sprites/DialOutline.png");
+            var iconSprite = LoadSprite("Assets/Graphics/Sprites/triangle.png");
+
+            var dashBg = Rect("DashBG", dashPanel, Vector2.zero, Vector2.zero).gameObject.AddComponent<Image>();
+            dashBg.rectTransform.anchorMin = Vector2.zero;
+            dashBg.rectTransform.anchorMax = Vector2.one;
+            dashBg.color = new Color(0.06f, 0.08f, 0.12f, 0.85f);
+            dashBg.raycastTarget = false;
+            if (dialSprite != null) dashBg.sprite = dialSprite;
+
+            var dashIcon = Rect("DashIcon", dashPanel, Vector2.zero, Vector2.zero).gameObject.AddComponent<Image>();
+            dashIcon.rectTransform.anchorMin = Vector2.zero;
+            dashIcon.rectTransform.anchorMax = Vector2.one;
+            dashIcon.rectTransform.offsetMin = new Vector2(16, 16);
+            dashIcon.rectTransform.offsetMax = new Vector2(-16, -16);
+            dashIcon.color = new Color(0.1f, 0.95f, 1f, 0.95f);
+            dashIcon.raycastTarget = false;
+            if (iconSprite != null) dashIcon.sprite = iconSprite;
+
+            var dashFill = Rect("DashCooldownFill", dashPanel, Vector2.zero, Vector2.zero).gameObject.AddComponent<Image>();
+            dashFill.rectTransform.anchorMin = Vector2.zero;
+            dashFill.rectTransform.anchorMax = Vector2.one;
+            dashFill.color = new Color(0f, 0f, 0f, 0.7f);
+            dashFill.type = Image.Type.Filled;
+            dashFill.fillMethod = Image.FillMethod.Radial360;
+            dashFill.fillOrigin = (int)Image.Origin360.Top;
+            dashFill.fillClockwise = false;
+            dashFill.fillAmount = 0f;
+            dashFill.raycastTarget = false;
+            if (dialSprite != null) dashFill.sprite = dialSprite;
+
+            var dashText = Rect("DashLabel", dashPanel, new Vector2(0, -6), new Vector2(100, 22)).gameObject.AddComponent<Text>();
+            dashText.rectTransform.anchorMin = new Vector2(0, 0);
+            dashText.rectTransform.anchorMax = new Vector2(1, 0);
+            dashText.rectTransform.pivot = new Vector2(0.5f, 1);
+            dashText.font = StationTypography.BodyFont;
+            dashText.fontSize = 13;
+            dashText.fontStyle = FontStyle.Bold;
+            dashText.alignment = TextAnchor.MiddleCenter;
+            dashText.color = Color.white;
+            dashText.text = "DASH";
+            dashText.raycastTarget = false;
+
+            var dashUI = dashPanel.gameObject.AddComponent<DashCooldownUI>();
+            var targetCanvas = root.GetComponent<Canvas>();
+            Bind(dashUI, "targetCanvas", targetCanvas);
+            Bind(dashUI, "iconImage", dashIcon);
+            Bind(dashUI, "cooldownFillImage", dashFill);
+            Bind(dashUI, "cooldownText", dashText);
+            Bind(dashUI, "dashIconSprite", iconSprite);
+            Bind(dashUI, "dialSprite", dialSprite);
+        }
+        private static void CreateHud()
+        {
+            string hudPath = AssetPath("HealthHUD");
+            GameObject rootObj;
+            bool isNew = !Exists("HealthHUD");
+            if (isNew)
+            {
+                var root = Rect("Health HUD", null, Vector2.zero, new Vector2(1600, 900));
+                var canvas = root.gameObject.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 10;
+                var scaler = root.gameObject.AddComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(1600, 900); scaler.matchWidthOrHeight = 0.5f;
+                var group = root.gameObject.AddComponent<CanvasGroup>(); group.interactable = group.blocksRaycasts = false; group.alpha = 0;
+                var panel = Rect("Health", root, new Vector2(40, 60), new Vector2(270, 60)); panel.anchorMin = panel.anchorMax = panel.pivot = Vector2.zero;
+                var text = Rect("Label", panel, new Vector2(0, 14), new Vector2(270, 34)).gameObject.AddComponent<Text>();
+                text.font = StationTypography.BodyFont; text.fontSize = 24; text.text = "HEALTH  100 / 100";
+                text.alignment = TextAnchor.MiddleLeft; text.raycastTarget = false;
+                var barRect = Rect("Bar", panel, new Vector2(0, -18), new Vector2(270, 12));
+                var background = barRect.gameObject.AddComponent<Image>(); background.color = new Color(0.15f, 0.15f, 0.15f); background.raycastTarget = false;
+                var fill = Rect("Fill - Replace Sprite", barRect, Vector2.zero, Vector2.zero).gameObject.AddComponent<Image>();
+                fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = Vector2.one;
+                fill.color = new Color(0.8f, 0.3f, 0.25f); fill.raycastTarget = false;
+                var bar = barRect.gameObject.AddComponent<Slider>(); bar.fillRect = fill.rectTransform;
+                bar.minValue = 0; bar.maxValue = 100; bar.value = 100; bar.interactable = false; bar.navigation = new Navigation { mode = Navigation.Mode.None };
+                var view = root.gameObject.AddComponent<HealthHudView>();
+                Bind(view, "label", text); Bind(view, "bar", bar); Bind(view, "group", group);
+                rootObj = root.gameObject;
+            }
+            else
+            {
+                rootObj = PrefabUtility.LoadPrefabContents(hudPath);
+            }
+
+            try
+            {
+                Transform existingDash = rootObj.transform.Find("Dash");
+                if (existingDash != null)
+                {
+                    Object.DestroyImmediate(existingDash.gameObject);
+                }
+                BuildDashUI(rootObj.transform);
+                if (isNew)
+                {
+                    Save(rootObj, "HealthHUD");
+                }
+                else
+                {
+                    PrefabUtility.SaveAsPrefabAsset(rootObj, hudPath);
+                }
+            }
+            finally
+            {
+                if (!isNew)
+                {
+                    PrefabUtility.UnloadPrefabContents(rootObj);
+                }
+            }
+>>>>>>> Stashed changes
         }
         private static void CreateSystem()
         {

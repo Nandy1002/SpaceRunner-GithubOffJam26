@@ -1,0 +1,22 @@
+Method: Built-in image generation.
+User correction: too exaggerated.
+
+Use case: stylized-concept. Revise the attached film-set prop master design after the user's correction: "Too exaggerated." Make a QUIET, ORDINARY, UNDERSTATED human crew member, with natural adult anatomy and modest everyday equipment. One full-body figure only, strict side profile facing RIGHT, white background, portrait canvas exactly 1024 x 1536.
+
+Keep the character identity cues: young adult film-set prop master, dark brown hair with a small low ponytail, black short-sleeve crew T-shirt, charcoal cargo trousers, black sneakers with off-white soles, a red-orange beanie, a tiny earpiece, a short pencil behind the ear and a small working tool belt. Preserve the overall colored-paper medium.
+
+DECISIVE CORRECTIONS:
+- Use natural adult proportions, approximately 7.5 HEADS TALL. The head including its cap should be only about 13% of the figure's full standing height. Full figure about 1275px tall inside this portrait; head and cap together about 170px tall. Normal hands and feet.
+- Straight relaxed SIDE-VIEW standing posture, shoulders relaxed, arms hanging naturally down at the sides, hands open loosely. No hands-on-hips pose, swagger, heroic chest, arched spine or theatrical gesture.
+- Face is calm and attentive, with a small ordinary nose, normal chin and jaw, a short neutral mouth line, modest brow and tiny dark eye. NO bulging chin, huge angular nose, giant eyeball, furrowed comic eyebrow, sweat drops, alarmed expression, exaggerated jaw or grin.
+- Beanie is a small low close-fitting knitted cap following the skull, muted brick-orange/red-orange. No enormous folded crown or sharp pointed hat.
+- T-shirt and cargo pants are plain ordinary crew workwear: large simple charcoal paper shapes with only two or three quiet tonal changes. A few correctly scaled pockets; no enormous flaps or giant cuffs.
+- Tool belt is a narrow dark strap with ONE compact pouch. Two small tape rolls, each about the width of the character's palm, a slim marker and tiny flashlight. Equipment hangs close to the waist and does not dominate the silhouette. Tiny discreet earpiece and short fine coiled wire; remove the enormous radio box hanging across the chest. Pencil is small and natural.
+- Shoes are plain small black work sneakers with slim off-white soles, no decorative stripes or oversized sole platforms.
+- Small low ponytail, modest close-to-head hair mass, not an enormous jagged starburst.
+
+PAPER ART STYLE:
+A restrained 2D cut-paper collage built from broad flat shapes. Slightly squared contours with a few gently chamfered corners; angularity is subtle, only enough to match the approved art language. Use small handmade irregularities instead of making every anatomical feature into a dramatic triangle. Flat matte colors, charcoal, black, warm skin, a limited red-orange accent, tiny subdued yellow tape accent. No green anywhere.
+NO paper texture, grain, fibers, speckles or noisy surfaces. NO cast shadows, overlap shadows, bevel shading, sculpted 3D paper relief, heavy black outlines, gloss, lighting glow or white sticker rim. Separate flat color shapes express the layers. No chibi, caricature, comedy face, superhero proportions, toy anatomy or extreme low-poly facets.
+
+Show the whole figure comfortably within the page with clear white margins above the beanie and below the shoes. The posture and design should feel like a real low-key crew member simply waiting at work. No text, no watermark, no extra pose or props outside the figure.

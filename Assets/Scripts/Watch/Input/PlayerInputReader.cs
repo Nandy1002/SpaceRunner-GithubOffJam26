@@ -8,7 +8,7 @@ namespace SpaceRunner
     [DefaultExecutionOrder(-200)]
     public sealed class PlayerInputReader : MonoBehaviour
     {
-        [SerializeField] private string watchBinding = "<Keyboard>/r";
+        [SerializeField] private string watchBinding = "<Keyboard>/escape";
         public event Action WatchPressed;
         public event Action BackPressed;
         private InputAction watch, back;
@@ -21,8 +21,9 @@ namespace SpaceRunner
         private void OnEnable() { watch.Enable(); back.Enable(); }
         private void Update()
         {
-            if (watch.WasPressedThisFrame()) WatchPressed?.Invoke();
-            else if (back.WasPressedThisFrame()) BackPressed?.Invoke();
+            // Escape is both the default watch key and contextual back. Dispatch it once.
+            if (back.WasPressedThisFrame()) BackPressed?.Invoke();
+            else if (watch.WasPressedThisFrame()) WatchPressed?.Invoke();
         }
         private void OnDisable() { watch.Disable(); back.Disable(); }
         private void OnDestroy() { watch.Dispose(); back.Dispose(); }

@@ -148,8 +148,9 @@ public class WallRunAbility : MonoBehaviour, IAbility
         for (int i = 0; i < hitCount; i++)
         {
             RaycastHit hit = wallHitBuffer[i];
+            // After a wall jump the whole surface just left is off limits until the cooldown ends.
+            // (Checking only the jump point let a fast run re-grab the same wall a metre later.)
             bool sameSurfaceAsWallJump = hit.collider == lastWallCollider
-                && Vector3.Distance(hit.point, lastWallPoint) <= wallJumpRegrabSurfaceDistance
                 && Vector3.Dot(hit.normal, lastWallNormal) > 0.95f;
 
             if (hit.collider == null
@@ -267,8 +268,16 @@ public class WallRunAbility : MonoBehaviour, IAbility
         StopWallRun();
 
         Vector3 velocity = rb.linearVelocity;
+<<<<<<< Updated upstream
         velocity.y = 0f;
+=======
+        velocity -= Vector3.Project(velocity, gravityUp);
+        float intoWall = Vector3.Dot(velocity, -wallNormal);
+        if (intoWall > 0f) velocity += wallNormal * intoWall;
+>>>>>>> Stashed changes
         rb.linearVelocity = velocity;
+        // Let the push away from the wall land before air steering can cancel it.
+        if (TryGetComponent<FirstPersonController>(out var controller)) controller.SuppressAirControl(0.3f);
 
         rb.AddForce(
             Vector3.up * wallJumpUpForce + wallNormal * wallJumpAwayForce,

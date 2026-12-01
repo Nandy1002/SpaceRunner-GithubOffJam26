@@ -85,10 +85,25 @@ public class FirstPersonController : MonoBehaviour
     public float jumpBufferTime = 0.2f;
     public float risingGravityMultiplier = 1.5f;
     public float fallingGravityMultiplier = 2.5f;
+    [Tooltip("Grace period after running off a ledge during which a jump is still accepted.")]
+    public float coyoteTime = 0.12f;
+    [Tooltip("Extra gravity while rising after jump is released, for short hops.")]
+    public float jumpCutGravityMultiplier = 2.5f;
+
+    [Header("Air Control")]
+    [Tooltip("Horizontal acceleration available in the air (m/s²). Low values keep dash, wall-jump and run-off momentum.")]
+    public float airAcceleration = 45f;
 
     // Internal Variables
     private float jumpBufferRemaining;
+    private float coyoteRemaining;
+    private float jumpTakeoffRemaining;
+    private bool wasGroundedLastStep;
+    private float airControlSuppressed;
+    private bool jumpCutAllowed;
     private bool groundContactThisStep;
+    private PhysicsMaterial groundedMaterial;
+    private PhysicsMaterial airborneMaterial;
 
 
     [Header("Crouch")]
@@ -146,6 +161,16 @@ public class FirstPersonController : MonoBehaviour
         jointOriginalPos = joint.localPosition;
         jointPosturePosition = jointOriginalPos;
 
+        // Default collider friction makes the capsule stick to walls when the player pushes
+        // into them mid-air. Movement is velocity-driven, so friction is only kept on the ground.
+        groundedMaterial = playerCapsule.sharedMaterial;
+        airborneMaterial = new PhysicsMaterial("Player Airborne")
+        {
+            dynamicFriction = 0f,
+            staticFriction = 0f,
+            frictionCombine = PhysicsMaterialCombine.Minimum,
+            bounceCombine = PhysicsMaterialCombine.Minimum
+        };
     }
 
     void Start()
@@ -163,7 +188,7 @@ public class FirstPersonController : MonoBehaviour
     private void Update()
     {
         InputManager cameraInput = InputManager.Instance;
-        bool gravityUIOpen = cameraInput.TabHeld;
+        bool gravityUIOpen = cameraInput.GravityWheelEnabled && cameraInput.TabHeld;
         if (!cameraInput.CursorExternallyManaged && gravityUIOpen)
         {
             Cursor.lockState = CursorLockMode.None;
@@ -286,15 +311,18 @@ public class FirstPersonController : MonoBehaviour
             Crouch();
         }
 
-        if (enableCrouch && holdToCrouch && playerState.IsInState(PlayerStateEnum.Crouch)
-            && !input.CrouchHeld && !IsSliding && CanStandUp())
+        // A slide that ends under a low obstacle leaves the player crouched. Stand up once there
+        // is room, even when manual crouching is disabled (otherwise they stay at half speed).
+        if (playerState.IsInState(PlayerStateEnum.Crouch) && !IsSliding
+            && (!enableCrouch || (holdToCrouch && !input.CrouchHeld)) && CanStandUp())
         {
             Crouch();
         }
 
         #endregion
 
-        if (enableJump && jumpBufferRemaining > 0f && IsGrounded)
+        bool coyoteJump = CurrentState == PlayerStateEnum.OnAir && coyoteRemaining > 0f;
+        if (enableJump && jumpBufferRemaining > 0f && (IsGrounded || coyoteJump))
         {
             Jump();
             jumpBufferRemaining = 0f;
@@ -335,15 +363,55 @@ public class FirstPersonController : MonoBehaviour
     {
         Vector3 gravityUp = GravityUp;
         float velocityAlongGravityUp = Vector3.Dot(rb.linearVelocity, gravityUp);
-        bool groundedThisStep = groundContactThisStep && velocityAlongGravityUp <= 0.1f;
+        // Upward speed only means "left the ground" right after a jump; walking up a ramp also
+        // moves the player upward and must still count as grounded.
+        if (jumpTakeoffRemaining > 0f)
+        {
+            jumpTakeoffRemaining -= Time.fixedDeltaTime;
+        }
+        bool groundedThisStep = groundContactThisStep
+            && (velocityAlongGravityUp <= 0.1f || jumpTakeoffRemaining <= 0f);
         groundContactThisStep = false;
+
+        // Leaving the top of a ramp keeps the ramp's upward speed and launches the player.
+        // Drop that speed when the ground is lost without a jump so the player follows the crest.
+        if (wasGroundedLastStep && !groundedThisStep && jumpTakeoffRemaining <= 0f
+            && velocityAlongGravityUp > 0f && IsControllerLocomotionState(CurrentState))
+        {
+            rb.linearVelocity -= gravityUp * velocityAlongGravityUp;
+            velocityAlongGravityUp = 0f;
+        }
+        wasGroundedLastStep = groundedThisStep;
+
+        PhysicsMaterial targetMaterial = groundedThisStep ? groundedMaterial : airborneMaterial;
+        if (playerCapsule.sharedMaterial != targetMaterial)
+        {
+            playerCapsule.sharedMaterial = targetMaterial;
+        }
+
+        if (groundedThisStep)
+        {
+            coyoteRemaining = coyoteTime;
+            jumpCutAllowed = false;
+        }
+        else if (coyoteRemaining > 0f)
+        {
+            coyoteRemaining -= Time.fixedDeltaTime;
+        }
 
         // WallRunAbility applies its own reduced gravity while wall-running.
         if (!groundedThisStep && CurrentState != PlayerStateEnum.WallRun)
         {
-            float gravityMultiplier = velocityAlongGravityUp > 0f
-                ? risingGravityMultiplier
-                : fallingGravityMultiplier;
+            bool rising = velocityAlongGravityUp > 0f;
+            if (!rising)
+            {
+                jumpCutAllowed = false;
+            }
+
+            bool jumpReleased = jumpCutAllowed && InputManager.Instance != null && !InputManager.Instance.JumpHeld;
+            float gravityMultiplier = !rising ? fallingGravityMultiplier
+                : jumpReleased ? jumpCutGravityMultiplier
+                : risingGravityMultiplier;
             rb.AddForce(Physics.gravity * (gravityMultiplier - 1f), ForceMode.Acceleration);
         }
 
@@ -402,9 +470,28 @@ public class FirstPersonController : MonoBehaviour
         Vector3 targetVelocity = worldMoveDirection * currentMoveSpeed;
         Vector3 velocityChange = targetVelocity - rb.linearVelocity;
         Vector3 tangentVelocityChange = Vector3.ProjectOnPlane(velocityChange, gravityUp);
-        if (tangentVelocityChange.magnitude > maxVelocityChange)
+        float velocityChangeLimit = maxVelocityChange;
+        if (state == PlayerStateEnum.OnAir && airControlSuppressed > 0f)
         {
-            tangentVelocityChange = tangentVelocityChange.normalized * maxVelocityChange;
+            airControlSuppressed -= Time.fixedDeltaTime;
+            return;
+        }
+        if (state == PlayerStateEnum.OnAir && coyoteRemaining <= 0f)
+        {
+            // Without input the player keeps their momentum instead of braking to a dead stop mid-air;
+            // with input they steer gradually, so wall-jump and run-off momentum survive.
+            // Brief hops over ramp crests stay inside the coyote window and keep ground control.
+            if (moveInput.sqrMagnitude <= 0.01f)
+            {
+                return;
+            }
+
+            velocityChangeLimit = Mathf.Min(maxVelocityChange, airAcceleration * Time.fixedDeltaTime);
+        }
+
+        if (tangentVelocityChange.magnitude > velocityChangeLimit)
+        {
+            tangentVelocityChange = tangentVelocityChange.normalized * velocityChangeLimit;
         }
 
         rb.AddForce(tangentVelocityChange, ForceMode.VelocityChange);
@@ -432,7 +519,14 @@ public class FirstPersonController : MonoBehaviour
             EndSlide(IsGrounded);
         }
 
-        rb.AddForce(GravityUp * jumpPower, ForceMode.Impulse);
+        // Clear vertical velocity first so every jump has the same height, even when it is
+        // taken from a coyote-time fall or while the capsule is settling onto the floor.
+        Vector3 up = GravityUp;
+        rb.linearVelocity = Vector3.ProjectOnPlane(rb.linearVelocity, up);
+        rb.AddForce(up * jumpPower, ForceMode.Impulse);
+        coyoteRemaining = 0f;
+        jumpCutAllowed = true;
+        jumpTakeoffRemaining = 0.2f;
         SetState(PlayerStateEnum.OnAir);
     }
 
@@ -464,6 +558,14 @@ public class FirstPersonController : MonoBehaviour
         return snappedPlayerOrientation * Vector3.up;
     }
 
+<<<<<<< Updated upstream
+=======
+    public Vector3 GetGravityUp() => GravityUp;
+
+    // Used by abilities (wall jump) whose launch velocity must not be steered away immediately.
+    public void SuppressAirControl(float seconds) => airControlSuppressed = Mathf.Max(airControlSuppressed, seconds);
+
+>>>>>>> Stashed changes
     public void AlignToGravity(Vector3 gravity, float snappedPlayerYaw)
     {
         if (gravity.sqrMagnitude < 0.001f)
@@ -494,7 +596,13 @@ public class FirstPersonController : MonoBehaviour
         gravityTransitionProgress = 1f; gravityRotationConstraintsReleased = false;
         rb.constraints = standingRigidbodyConstraints;
         yaw = pitch = currentSlideTilt = currentWallRunLean = 0;
-        slideTimeRemaining = slideCooldownRemaining = jumpBufferRemaining = timer = 0;
+        slideTimeRemaining = slideCooldownRemaining = jumpBufferRemaining = coyoteRemaining = timer = 0;
+        jumpCutAllowed = false;
+        jumpTakeoffRemaining = 0f;
+        wasGroundedLastStep = false;
+        airControlSuppressed = 0f;
+        playerCapsule.sharedMaterial = airborneMaterial;
+        walkSpeed = standingWalkSpeed;
         currentMoveSpeed = walkSpeed; currentPostureHeightMultiplier = 1;
         isZoomed = false; groundContactThisStep = false;
         SetCapsuleHeight(1);
@@ -580,7 +688,8 @@ public class FirstPersonController : MonoBehaviour
             || state == PlayerStateEnum.Walk
             || state == PlayerStateEnum.Run
             || state == PlayerStateEnum.Slide
-            || state == PlayerStateEnum.Crouch;
+            || state == PlayerStateEnum.Crouch
+            || (state == PlayerStateEnum.OnAir && coyoteRemaining > 0f);
     }
 
     private bool IsControllerLocomotionState(PlayerStateEnum state)

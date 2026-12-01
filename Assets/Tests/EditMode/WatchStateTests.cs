@@ -146,6 +146,22 @@ namespace SpaceRunner.Tests
         }
 
         [Test]
+        public void CheckpointRetryPreservesElapsedTimeButFullRestartClearsIt()
+        {
+            var pause = new PauseState();
+            var timer = new RunTimer(pause);
+            timer.StartRun(); timer.Tick(12.5); timer.EndRun();
+            double elapsed = timer.ElapsedSeconds;
+            timer.Tick(100);
+            timer.StartRun(elapsed); timer.Tick(3.25);
+            Assert.That(timer.ElapsedSeconds, Is.EqualTo(15.75));
+            using (pause.Acquire()) timer.Tick(20);
+            Assert.That(timer.ElapsedSeconds, Is.EqualTo(15.75));
+            timer.EndRun(); timer.StartRun();
+            Assert.That(timer.ElapsedSeconds, Is.Zero);
+        }
+
+        [Test]
         public void InvalidDeltaCannotCorruptTheTimer()
         {
             var timer = new RunTimer(new PauseState());

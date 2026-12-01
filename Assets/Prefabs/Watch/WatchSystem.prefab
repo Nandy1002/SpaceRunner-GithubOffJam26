@@ -49,4 +49,4 @@ MonoBehaviour:
   screenUIPrefab: {fileID: 166655939617657999, guid: 2eb342086852aa04eaeda39a2110e9a5, type: 3}
   gravityMenuPrefab: {fileID: 8249112899282889823, guid: 4f0654295c287224a861a802e55db4dd, type: 3}
   pauseGameplayWhileWatchOpen: 1
-  watchBinding: <Keyboard>/r
+  watchBinding: <Keyboard>/escape

@@ -25,7 +25,7 @@ namespace SpaceRunner.Editor
             Directory.CreateDirectory(Root + "/UI");
             Directory.CreateDirectory(Art);
             AssetDatabase.Refresh();
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font = StationTypography.DisplayFont;
             CreateRingSprite();
             CreateWatchMenu();
             CreateScreenUI();
@@ -152,7 +152,7 @@ namespace SpaceRunner.Editor
             var end = Button("End Run", root, "END RUN\n<size=18>RETURN TO MAIN MENU</size>", new Vector2(455, 130), new Vector2(270, 112));
             var quit = Button("Quit Game", root, "QUIT GAME", new Vector2(455, -130), new Vector2(270, 112));
             var back = Button("Back", root, "BACK", new Vector2(-455, -300), new Vector2(270, 68));
-            Label("Close Hint", root, "R  CLOSE WATCH     /     ESC  BACK", new Vector2(0, -360), new Vector2(700, 32), 18);
+            Label("Close Hint", root, "ESC  CLOSE WATCH / BACK", new Vector2(0, -360), new Vector2(700, 32), 18);
             var pages = Rect("Pages", root, Vector2.zero, new Vector2(400, 270));
             var settingsRoot = Rect("Settings", pages, Vector2.zero, new Vector2(400, 270));
             var settings = settingsRoot.gameObject.AddComponent<SettingsPage>();
@@ -196,11 +196,11 @@ namespace SpaceRunner.Editor
             var start = Button("Start Run", menu, "START RUN", new Vector2(0, 60), new Vector2(480, 80));
             var quit = Button("Quit Game", menu, "QUIT GAME", new Vector2(0, -50), new Vector2(480, 80));
             var last = Label("Last Run", menu, "", new Vector2(0, -145), new Vector2(700, 40), 22);
-            Label("Controls", menu, "WASD  MOVE  /  SPACE  JUMP\nR  WATCH  /  HOLD TAB  GRAVITY\nKEEP MOVING FORWARD TO SPRINT", new Vector2(0, -260), new Vector2(850, 120), 22);
+            Label("Controls", menu, "WASD  MOVE  /  SPACE  JUMP\nESC  WATCH  /  HOLD TAB  GRAVITY\nKEEP MOVING FORWARD TO SPRINT", new Vector2(0, -260), new Vector2(850, 120), 22);
             var hud = Rect("HUD", canvas.transform, Vector2.zero, new Vector2(1600, 900));
             var hudGroup = hud.gameObject.AddComponent<CanvasGroup>(); hudGroup.blocksRaycasts = false;
             Label("Crosshair", hud, "+", Vector2.zero, new Vector2(25, 25), 20);
-            Label("Watch Hint", hud, "R  WATCH     /     HOLD TAB  GRAVITY", new Vector2(0, -380), new Vector2(800, 40), 22);
+            Label("Watch Hint", hud, "ESC  WATCH     /     HOLD TAB  GRAVITY", new Vector2(0, -380), new Vector2(800, 40), 22);
             var modal = Rect("Quit Confirmation", canvas.transform, Vector2.zero, new Vector2(1600, 900));
             var hit = Panel("Shade", modal, Vector2.zero, new Vector2(6000, 6000), new Color(0, 0, 0, 0.8f)); hit.raycastTarget = true;
             Panel("Dialog", modal, Vector2.zero, new Vector2(780, 340), Background);

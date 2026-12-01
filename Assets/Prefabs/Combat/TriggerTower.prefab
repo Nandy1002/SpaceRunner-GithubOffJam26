@@ -48,7 +48,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 952659512877953750}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -138,7 +138,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5163776020363730411}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -228,7 +228,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5783816191790978124}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -304,6 +304,7 @@ Transform:
   m_Children:
   - {fileID: 1708797889467285578}
   - {fileID: 3637895896189326685}
+  - {fileID: 3833900320962480850}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3325549908173345454
@@ -318,11 +319,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cce1b665008e50ebb8adde0e530b2c84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: SpaceRunner.Runtime::SpaceRunner.Combat.TriggerTower
-  attackRange: 10
-  shotInterval: 1.5
+  attackRange: 40
+  shotInterval: 0.9
+  chargeTime: 0.9
+  lockTime: 0.3
+  damage: 34
+  leadFactor: 0.8
+  trackingTurnSpeed: 140
   muzzle: {fileID: 4649116742403778573}
   aimPivot: {fileID: 3637895896189326685}
-  projectilePrefab: {fileID: 700095731789991151, guid: 65703d08c101dfa4d9fef59aea382a71, type: 3}
+  beamMaterial: {fileID: 2100000, guid: 59b927f5db04219478542f2ae0dfc2d5, type: 2}
+  blockingLayers:
+    serializedVersion: 2
+    m_Bits: 193
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 3221225435
+  chargeClip: {fileID: 0}
+  lockClip: {fileID: 0}
+  fireClip: {fileID: 0}
 --- !u!65 &6546797440291089487
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -424,6 +439,7 @@ Transform:
   - {fileID: 7264299341243139514}
   - {fileID: 4697129181257348778}
   - {fileID: 4649116742403778573}
+  - {fileID: 787630610411922470}
   m_Father: {fileID: 3210277571615658699}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7882760799476266290
@@ -457,3 +473,127 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3637895896189326685}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &5941076574471855965
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3210277571615658699}
+    m_Modifications:
+    - target: {fileID: 6275913298783769516, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_Name
+      value: Station Tower Body
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+--- !u!4 &3833900320962480850 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7441690056528729487, guid: ef98f5bd245350a4b8c1f4b38602f1d0, type: 3}
+  m_PrefabInstance: {fileID: 5941076574471855965}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7364494723204925655
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3637895896189326685}
+    m_Modifications:
+    - target: {fileID: 6222325226716636166, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_Name
+      value: Station Tower Head
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+--- !u!4 &787630610411922470 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7844647348659416305, guid: 9cdc402d3e7384e4e81fdadd39d04f57, type: 3}
+  m_PrefabInstance: {fileID: 7364494723204925655}
+  m_PrefabAsset: {fileID: 0}

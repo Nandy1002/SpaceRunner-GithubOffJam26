@@ -48,8 +48,8 @@ namespace SpaceRunner
             group = GetComponent<CanvasGroup>();
             settingsPage.Initialize(settings);
             resumeButton.onClick.AddListener(() => ResumeRequested?.Invoke());
-            endRunButton.onClick.AddListener(() => ShowConfirmation("END THIS RUN?", "Stop the timer and return to the main menu.", session.ReturnToMenu));
-            quitButton.onClick.AddListener(() => ShowConfirmation("QUIT GAME?", "This will end your current run.", session.QuitApplication));
+            endRunButton.onClick.AddListener(() => ShowConfirmation("End this run?", "The timer stops and you return to the main menu.", session.ReturnToMenu));
+            quitButton.onClick.AddListener(() => ShowConfirmation("Quit the game?", "Your current run ends here.", session.QuitApplication));
             backButton.onClick.AddListener(() => ShowPage(null));
             cancelButton.onClick.AddListener(HideConfirmation);
             confirmButton.onClick.AddListener(() => { var action = confirmAction; HideConfirmation(); action?.Invoke(); });
@@ -74,7 +74,7 @@ namespace SpaceRunner
             home.SetActive(id == null);
             foreach (var page in registeredPages.Values) page.content.SetActive(page.id == id);
             backButton.gameObject.SetActive(id != null);
-            title.text = id == null ? "RUN TIME" : registeredPages[id].title;
+            title.text = id == null ? "Run time" : registeredPages[id].title;
         }
         public bool TryGoBack()
         {
@@ -100,7 +100,7 @@ namespace SpaceRunner
         {
             if (session == null) return;
             timer.text = session.Timer.DisplayTime;
-            status.text = session.Pause.IsPaused ? "PAUSED" : "RUNNING";
+            status.text = session.Pause.IsPaused ? "Paused" : "Running";
         }
     }
 }

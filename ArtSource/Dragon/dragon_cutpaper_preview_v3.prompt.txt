@@ -1,0 +1,25 @@
+Generation method: built-in image generation.
+Status: Angular cut-paper visual direction approved by the user on 2026-11-14. Preview only; production parts remain to be generated.
+Reference image: dragon_cutpaper_preview_v2.png
+Output: dragon_cutpaper_preview_v3.png
+Visual inspection: Squared snout, small eye, straight-edged horns, polygon wings, trapezoidal legs and angular tail. Some overlap shading and subtle grain remain.
+
+Use case: stylized-concept. Edit the attached dragon approval preview into a much more SQUARE, BLOCKY, ANGULAR cut-paper dragon, with restrained adult proportions and a formidable calm expression.
+
+Create ONE complete assembled dragon in strict side profile facing LEFT, entirely visible on a plain white 1536 x 1024 landscape canvas. Preserve the established crimson/wine-red body, orange-tan belly, pale-cream horns and claws, yellow eye, four legs, two backward horns, bat wings and long tail ending in a spade at the RIGHT. Preserve its broad standing side-view pose and readable cut-paper assembly.
+
+The user's specific correction is: "Too cartoony; make it more squared-off." Make this a decisive silhouette redesign, not a surface-filter change:
+- Long RECTANGULAR snout with a level upper edge, a squared vertical nose, and a strong rectangular lower jaw. Small clipped corners, angular cheek plate. Remove the bulbous raised nose, round cheek, curved smile, rubbery lips and comic angry eyebrow.
+- A SMALL narrow yellow eye set into a slanted geometric socket, with a fine slit pupil. Serious, steady expression, closed mouth with a straight seam and only a few small angular teeth. Head proportional to a powerful mature creature, not an oversized expressive mascot head.
+- Two cream horns constructed as long bent, tapered polygon wedges with two or three decisive straight segments, no rounded tube shapes.
+- Thick upright neck assembled from a handful of broad trapezoidal cut-paper panels. Belly plates are broad RECTANGULAR or trapezoidal strips with straight lower edges, not rounded overlapping scales.
+- A long broad torso with a nearly horizontal back and strong straight belly, a large boxy mass with chamfered shoulders and hips. Avoid the rounded sausage torso.
+- Four strong, weight-bearing legs built from thick rectangular and trapezoidal sections. Angular elbows and knees, squared wide feet, simple wedge-shaped cream claws. No oval thighs, no round toy joint pins.
+- Bat wings with long straight leading edges and an angular outer contour, angular notches between finger tips, large uninterrupted wine-red membrane cutouts separated by a few straight dark strips. Do not use smooth scalloped arches.
+- Tail constructed as a few tapering angular sections with clear directional bends, ending in a broad diamond/spade cutout. Back spines are simple asymmetrical triangles.
+
+MEDIUM: flat cut-paper theater design, shapes that could be cut with scissors from colored cardstock and assembled. Predominantly long straight cuts, broad quadrilaterals, sparse triangular accents, crisp angular overlaps and subtly imperfect handmade corners. Use a SMALL number of LARGE flat shapes with confident silhouette. Paper shapes remain 2D and coplanar. Flat matte crimson, burgundy, wine, muted orange-tan, cream and small yellow accent; restrained thin dark seams only where needed.
+SURFACES: solid, clean flat colors. No visible paper grain, fibers, speckling or texture overlay. No baked shadows between pieces, no cast shadows, no bevels, no lighting gradients, no rounded-volume shading, no glow. No heavy cartoon ink outlines. White background remains pure white.
+Avoid chibi/cute proportions, giant eyeballs, expressive comedy faces, circular shapes, pill-shaped parts, soft rounded cheeks, rubbery anatomy, rounded claws and toy-like rivets. Also avoid voxel art, cubic 3D rendering, low-poly triangular meshes, armor/mechanical robot styling, origami folds, detailed scales or realistic reptile rendering. This is a substantial blocky PAPER dragon made of broad flat cut shapes.
+No green anywhere. No text, no watermark, no extra views, no loose pieces, no decorative frame. Keep a generous margin around all extremities.
+

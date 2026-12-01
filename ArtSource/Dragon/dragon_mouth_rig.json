@@ -1,0 +1,46 @@
+{
+  "canvas": [
+    1254,
+    1254
+  ],
+  "origin": "top-left",
+  "layers_back_to_front": [
+    "dragon_mouth_inner.png",
+    "dragon_jaw.png",
+    "dragon_head.png"
+  ],
+  "jaw": {
+    "file": "dragon_jaw.png",
+    "pivot_pixels": [
+      700,
+      800
+    ],
+    "pivot_normalized_top_left": [
+      0.5582137161084529,
+      0.6379585326953748
+    ],
+    "pivot_normalized_bottom_left": [
+      0.5582137161084529,
+      0.36204146730462516
+    ],
+    "rest_translation": [
+      0,
+      0
+    ],
+    "screen_rotation_degrees": "-opening_degrees",
+    "preview_opening_range": [
+      0,
+      32
+    ]
+  },
+  "mouth_inner": {
+    "file": "dragon_mouth_inner.png",
+    "source_top_y": 783,
+    "destination_top_y": 755,
+    "scale_y": "opening_degrees / 30 * 1.15",
+    "visible_when": "opening_degrees > 0.5",
+    "clip_to_opening": true
+  },
+  "reference_implementation": "preview.html",
+  "trim_note": "Keep full canvases or preserve and subtract each crop offset from placements and pivots."
+}

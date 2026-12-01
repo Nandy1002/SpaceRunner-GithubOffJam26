@@ -211,7 +211,7 @@ MonoBehaviour:
   cameraCanMove: 1
   mouseSensitivity: 0.15
   gamepadLookSpeed: 120
-  maxLookAngle: 50
+  maxLookAngle: 85
   lockCursor: 1
   enableZoom: 1
   holdToZoom: 1
@@ -234,7 +234,7 @@ MonoBehaviour:
   slideCooldown: 0.4
   slideHeightMultiplier: 0.6
   slideTiltAngle: -60
-  slidePostureTransitionSpeed: 0.8
+  slidePostureTransitionSpeed: 3
   slideTiltTransitionSpeed: 180
   enableJump: 1
   jumpPower: 8
@@ -296,7 +296,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   wallJumpUpForce: 6
-  wallJumpAwayForce: 5
+  wallJumpAwayForce: 8
   wallJumpRegrabCooldown: 0.75
   wallJumpRegrabSurfaceDistance: 0.5
 --- !u!114 &8703617249031525962

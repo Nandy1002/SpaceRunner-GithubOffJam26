@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>龙 · 分层素材预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee9e0;color:#302830;font:16px "Microsoft YaHei",sans-serif}main{max-width:1500px;margin:auto;padding:24px}h1{margin:0 0 8px;font-size:28px}p{margin:8px 0 20px;color:#665964}.heads{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#fff;border:1px solid #d5cad1;border-radius:10px;overflow:hidden}.label{padding:10px 14px;font-weight:600;background:#faf8f5}.stage{background-color:#e7e0d7;background-image:linear-gradient(45deg,#dad2c7 25%,transparent 25%),linear-gradient(-45deg,#dad2c7 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dad2c7 75%),linear-gradient(-45deg,transparent 75%,#dad2c7 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.stage canvas{width:100%;max-height:440px;object-fit:contain;display:block}.controls{display:flex;align-items:center;gap:16px;margin:16px 0 22px}input{width:280px;accent-color:#a91c34}button{background:#fff;border:1px solid #b7a8b3;border-radius:5px;padding:7px 14px;color:inherit;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grid img{display:block;width:100%;height:210px;object-fit:contain}.filename{display:block;font:12px monospace;color:#877783;margin-top:4px}.dark .stage{background-color:#332c38;background-image:linear-gradient(45deg,#403645 25%,transparent 25%),linear-gradient(-45deg,#403645 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#403645 75%),linear-gradient(-45deg,transparent 75%,#403645 75%)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.heads{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>龙 · 分层素材预览</h1>
+<p>方正裁纸造型 · 上颚、下颚、口腔与舌头独立。棋盘格由预览页面绘制，PNG 文件保留真实透明背景。</p>
+<section class="heads">
+<div class="card"><div class="label">闭嘴 · 三层组合</div><div class="stage"><canvas id="closed" width="1254" height="1254"></canvas></div></div>
+<div class="card"><div class="label">张嘴 · 下颚旋转</div><div class="stage"><canvas id="open" width="1254" height="1254"></canvas></div></div>
+</section>
+<div class="controls"><label for="angle">张嘴幅度</label><input id="angle" type="range" min="0" max="32" value="30"><output id="angleValue">30°</output><button id="background">切换深浅背景</button></div>
+<section class="grid" id="grid"></section>
+<p id="status">正在载入素材…</p>
+</main>
+<script>
+const files=[['dragon_head.png','头部与上颚'],['dragon_jaw.png','下颚'],['dragon_mouth_inner.png','口腔与舌头'],['dragon_neck.png','脖子段'],['dragon_body.png','身体、四肢与尾巴'],['dragon_wing.png','翅膀'],['fx_flame_jet.png','火焰喷射'],['fx_fireball.png','火球']];
+const images={};
+const params=new URLSearchParams(location.search);
+const initialAngle=Math.max(0,Math.min(32,Number(params.get('angle')||30)));
+document.body.classList.toggle('dark',params.get('background')==='dark');
+document.getElementById('angle').value=initialAngle;
+document.getElementById('angleValue').textContent=initialAngle+'°';
+const grid=document.getElementById('grid');
+for(const [file,label] of files){const card=document.createElement('div');card.className='card';const caption=document.createElement('div');caption.className='label';caption.textContent=label;const name=document.createElement('span');name.className='filename';name.textContent=file;caption.appendChild(name);const stage=document.createElement('div');stage.className='stage';const img=document.createElement('img');img.src=file;img.alt=label;stage.appendChild(img);card.append(caption,stage);grid.appendChild(card);}
+const jawPivot={x:700,y:800};
+function rotatePoint(x,y,angle){const c=Math.cos(angle),s=Math.sin(angle);return {x:jawPivot.x+(x-jawPivot.x)*c-(y-jawPivot.y)*s,y:jawPivot.y+(x-jawPivot.x)*s+(y-jawPivot.y)*c};}
+function drawMouth(canvas,degrees){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,1254,1254);const radians=-degrees*Math.PI/180;
+if(degrees>0.5){const tip=rotatePoint(104,755,radians);ctx.save();ctx.beginPath();ctx.moveTo(88,755);ctx.lineTo(745,755);ctx.lineTo(745,825);ctx.lineTo(tip.x,tip.y);ctx.closePath();ctx.clip();ctx.translate(0,755);ctx.scale(1,degrees/30*1.15);ctx.translate(0,-783);ctx.drawImage(images['dragon_mouth_inner.png'],0,0,1254,1254);ctx.restore();}
+ctx.save();ctx.translate(jawPivot.x,jawPivot.y);ctx.rotate(radians);ctx.translate(-jawPivot.x,-jawPivot.y);ctx.drawImage(images['dragon_jaw.png'],0,0,1254,1254);ctx.restore();ctx.drawImage(images['dragon_head.png'],0,0,1254,1254);}
+const loads=files.map(([file])=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{images[file]=img;resolve();};img.onerror=()=>reject(new Error(file));img.src=file;}));
+Promise.all(loads).then(()=>{drawMouth(document.getElementById('closed'),0);drawMouth(document.getElementById('open'),initialAngle);document.getElementById('status').textContent='已载入 8 张透明 PNG。此页演示嘴部组装与旋转，尚未接入游戏场景。';document.documentElement.dataset.ready='true';}).catch(e=>{document.getElementById('status').textContent='素材未载入：'+e.message;});
+document.getElementById('angle').addEventListener('input',e=>{document.getElementById('angleValue').textContent=e.target.value+'°';drawMouth(document.getElementById('open'),Number(e.target.value));});
+document.getElementById('background').addEventListener('click',()=>document.body.classList.toggle('dark'));
+</script>
+</html>

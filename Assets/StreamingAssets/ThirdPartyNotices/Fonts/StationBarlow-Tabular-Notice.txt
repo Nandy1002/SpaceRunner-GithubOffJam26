@@ -1,0 +1,17 @@
+Station Barlow Tabular Medium is a modified version of Barlow Medium.
+Original font copyright: Copyright 2017 The Barlow Project Authors
+(https://github.com/jpt/barlow).
+
+Distributed under SIL Open Font License 1.1; see Barlow-OFL.txt in this folder.
+
+Modification for Space Runner, 2026-11-28:
+Unicode digits 0-9 map directly to Barlow's existing tabular-number glyphs.
+The derivative family/full/PostScript names and font checksums were updated.
+Glyph outlines, hinting and the original copyright/license records were not
+modified. The original Barlow-Medium.ttf is retained in the Unity project.
+
+Official source:
+https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/Barlow-Medium.ttf
+
+Reproducible generator in the source project:
+Logs/VisualIdentity/build_tabular_font.py

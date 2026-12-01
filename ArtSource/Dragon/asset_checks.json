@@ -1,0 +1,187 @@
+{
+  "date": "2026-11-14",
+  "mouth_preview_checked_degrees": [
+    0,
+    30,
+    32
+  ],
+  "notes": [
+    "RGBA source artwork copied unchanged from built-in generator.",
+    "Square sources were returned as 1254x1254 rather than the requested 1024x1024. No source resampling performed.",
+    "Local browser compositing checked the real alpha channel; hidden RGB outside alpha-zero regions is not visible in compositing.",
+    "Mouth registration tested with the transforms in preview.html; game scene integration remains outside this asset delivery."
+  ],
+  "images": [
+    {
+      "file": "dragon_sheet.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "alpha_range": [
+        255,
+        255
+      ],
+      "transparent_pixel_fraction": 0,
+      "opaque_or_near_opaque_fraction": 1,
+      "visible_bounds_alpha128": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "green_dominant_visible_pixels": 1
+    },
+    {
+      "file": "dragon_head.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_pixel_fraction": 0.766959,
+      "opaque_or_near_opaque_fraction": 0.208134,
+      "visible_bounds_alpha128": [
+        88,
+        122,
+        1221,
+        862
+      ],
+      "green_dominant_visible_pixels": 0
+    },
+    {
+      "file": "dragon_jaw.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_pixel_fraction": 0.959212,
+      "opaque_or_near_opaque_fraction": 0.037378,
+      "visible_bounds_alpha128": [
+        106,
+        757,
+        731,
+        859
+      ],
+      "green_dominant_visible_pixels": 0
+    },
+    {
+      "file": "dragon_mouth_inner.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_pixel_fraction": 0.924671,
+      "opaque_or_near_opaque_fraction": 0.071574,
+      "visible_bounds_alpha128": [
+        108,
+        783,
+        695,
+        1109
+      ],
+      "green_dominant_visible_pixels": 0
+    },
+    {
+      "file": "dragon_neck.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_pixel_fraction": 0.811635,
+      "opaque_or_near_opaque_fraction": 0.181819,
+      "visible_bounds_alpha128": [
+        145,
+        420,
+        1109,
+        836
+      ],
+      "green_dominant_visible_pixels": 0
+    },
+    {
+      "file": "dragon_body.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_pixel_fraction": 0.752221,
+      "opaque_or_near_opaque_fraction": 0.2313,
+      "visible_bounds_alpha128": [
+        82,
+        466,
+        1516,
+        948
+      ],
+      "green_dominant_visible_pixels": 0
+    },
+    {
+      "file": "dragon_wing.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_pixel_fraction": 0.676453,
+      "opaque_or_near_opaque_fraction": 0.309479,
+      "visible_bounds_alpha128": [
+        70,
+        140,
+        1466,
+        900
+      ],
+      "green_dominant_visible_pixels": 0
+    },
+    {
+      "file": "fx_flame_jet.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "transparent_pixel_fraction": 0.775403,
+      "opaque_or_near_opaque_fraction": 0.213528,
+      "visible_bounds_alpha128": [
+        60,
+        313,
+        1479,
+        750
+      ],
+      "green_dominant_visible_pixels": 0
+    },
+    {
+      "file": "fx_fireball.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_pixel_fraction": 0.855172,
+      "opaque_or_near_opaque_fraction": 0.138332,
+      "visible_bounds_alpha128": [
+        189,
+        412,
+        1060,
+        852
+      ],
+      "green_dominant_visible_pixels": 0
+    }
+  ]
+}

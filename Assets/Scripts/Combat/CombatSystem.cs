@@ -40,6 +40,8 @@ namespace SpaceRunner.Combat
             PlayerTarget = player.GetComponent<CombatTarget>() ?? player.gameObject.AddComponent<CombatTarget>();
             PlayerTarget.Initialize(PlayerHealth, hurtbox);
             if (hudPrefab != null) Instantiate(hudPrefab, transform).Initialize(session, PlayerHealth);
+            var playerCamera = player.GetComponentInChildren<Camera>();
+            if (playerCamera != null) gameObject.AddComponent<ThreatIndicatorHud>().Initialize(session, PlayerTarget, playerCamera);
             if (navigationRegion != null) navigationRegion.Build();
             session.RunChanged += OnRunChanged;
             if (session.IsPlaying) OnRunChanged(true);

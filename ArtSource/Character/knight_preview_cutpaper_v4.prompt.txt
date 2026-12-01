@@ -1,0 +1,20 @@
+Edit the attached knight design. The user's exact latest direction is: "棱角再明显一些" — make the angular scissor-cut corners MORE OBVIOUS.
+Keep its CURRENT NORMAL ADULT BODY PROPORTIONS, small calm face, quiet right-facing side-profile standing pose, costume colors, small plume and downward-held prop sword. Do not enlarge the head, chin, helmet, hands, feet, plume or sword. Do not add a theatrical expression or pose.
+
+Increase geometric CUT-PAPER construction substantially:
+Use STRAIGHT EDGES and DISTINCT SHARP CORNER CHANGES for every large contour. The outline should look deliberately cut with about 4–8 straight scissor cuts per part. Broad rectangles, trapezoids and asymmetric polygons. Long straight sections alternate with short 30/45/60-degree chamfers. Confident cut corners remain clearly visible even when the character is small.
+Helmet: boxy chamfered polygon, near-horizontal top edge, clearly straight back edge and strongly cut diagonal cheek edge. No smooth round dome.
+Face: one simple skin-colored polygon of NORMAL small human size; flat short forehead, compact triangular nose, short straight mouth, normal chin with an obvious clipped corner. Tiny rectangular eye and straight eyebrow. No dramatic facial wedges or caricature.
+Shoulder and chest: two big separate gray TRAPEZOID paper pieces, firm horizontal/diagonal boundaries. Shoulder cap has a flat top, two clipped corners and straight bottom edge, not a curved cap.
+Sleeve: two clearly separate cream QUADRILATERALS from shoulder to elbow and elbow to wrist. Mark the elbow with a crisp change of direction in the silhouette and a hard-edged flat color boundary. Small squared cuff, small simple polygon hand with 2–3 straight finger notches.
+Tunic and tabard: long RECTANGLES or trapezoids, straight side seams, a broad sharply notched V at the lower tabard. Side-view gold sun can use an angular octagonal center with triangular rays. No soft fabric curves.
+Leg: upper and lower trouser pieces read as two broad flat quadrilateral cutouts, with an obvious small angular kink at the knee and a hard color seam. Normal human leg width and length.
+Boot: a simple L-shaped brown paper cutout with a long straight vertical shaft, horizontal sole, squared toe with one short clipped corner, and a rectangular cuff.
+Sword: long straight flat gray blade and crisp angular tip, simple rectangular gold crossguard, brown rectangular handle.
+Plume: just three short red polygons, sharply cut tips, modest size.
+
+Make PAPER CONSTRUCTION visible through broad flat color shapes and crisp overlapping boundaries. Use only 1–2 SOLID colors per component. Render as an ENTIRELY FLAT 2D GEOMETRIC CUT-PAPER COLLAGE, not a photographed paper sculpture.
+Flatten the current gradients and surface modeling. No soft shadows or shading, no drop shadows, no edge bevels, no smooth color gradients, no paper grain or fiber texture, no realistic cloth, no glossy metal, no thick black ink outlines. No 3D polygon facets or origami folds. Intentional slight asymmetry in straight cuts is welcome, but all boundaries are clean.
+中文关键：正常成人比例，表情朴素；剪纸拼贴感要明显；外轮廓有清楚的直线段、折角、削角；衣袖、裤腿、肩甲由少数大块纸片组成；不要把造型重新画圆，也不要增加夸张比例。
+
+Full-body one character, profile facing RIGHT, portrait canvas 1024 x 1536, pure white background, clear margins. Silver gray, cream, red, muted gold, brown, skin; absolutely no green. No text, watermark or extra objects.

@@ -12,6 +12,8 @@ public sealed class InputManager : MonoBehaviour
     // Optional integration hooks. Defaults preserve the standalone player behaviour.
     public bool GameplayInputBlocked { get; set; }
     public bool GravitySelectionBlocked { get; set; }
+    // Off: Tab flips gravity between floor and ceiling. On: holding Tab opens the direction wheel.
+    public bool GravityWheelEnabled { get; set; }
     public bool CursorExternallyManaged { get; set; }
     private int suppressLookThroughFrame = -1;
     public void SuppressLookForCursorChange() => suppressLookThroughFrame = Time.frameCount + 1;
@@ -26,6 +28,7 @@ public sealed class InputManager : MonoBehaviour
     public bool ZoomHeld => !GameplayInputBlocked && Player.Gravity.IsPressed();
     public bool SprintHeld => !GameplayInputBlocked && forwardHoldTime >= sprintHoldDuration;
     public bool JumpPressedThisFrame => !GameplayInputBlocked && Player.Jump.WasPressedThisFrame();
+    public bool JumpHeld => !GameplayInputBlocked && Player.Jump.IsPressed();
     public bool DashPressedThisFrame => !GameplayInputBlocked && Player.Dash.WasPressedThisFrame();
     public bool CrouchPressedThisFrame => !GameplayInputBlocked && Player.Crouch.WasPressedThisFrame();
     public bool CrouchHeld => !GameplayInputBlocked && Player.Crouch.IsPressed();

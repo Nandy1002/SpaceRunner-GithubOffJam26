@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d243a122a4b8934c9396a4a6e880a74, type: 3}
+  m_Name: Campaign
+  m_EditorClassIdentifier: SpaceRunner.Runtime::SpaceRunner.Campaign.CampaignCatalog
+  stages:
+  - sceneName: TutorialGreybox
+    title: 00 / Orientation
+    description: 'Training run: every control is introduced once, in order. Move, jump, sprint, dash, slide, wall run, wall jump, gravity, ceilings, lasers and pursuers.'
+    preview: {fileID: 21300000, guid: 2c5179a57afa82d4181549c8636d4248, type: 3}
+    routeLength: 1104
+    checkpoints: 4
+    turrets: 1
+    pursuers: 1
+  - sceneName: Level01_DockingApproach
+    title: 01 / Docking Approach
+    description: Cross the exposed docking platforms. Build momentum, hop the offset islands diagonally and dash the long transfers.
+    preview: {fileID: 21300000, guid: 74eb28780b2279246860af46d15e7149, type: 3}
+    routeLength: 832.5
+    checkpoints: 3
+    turrets: 0
+    pursuers: 0
+  - sceneName: Level02_ServiceSpine
+    title: 02 / Service Spine
+    description: Chain wall runs on both sides of the service spine. Blue strips identify wall-run surfaces.
+    preview: {fileID: 21300000, guid: 8645afc189896ec469f3b5f591a83264, type: 3}
+    routeLength: 850
+    checkpoints: 3
+    turrets: 0
+    pursuers: 0
+  - sceneName: Level03_GravityFoundry
+    title: 03 / Gravity Foundry
+    description: Flip gravity between floor and ceiling to cross the foundry. Each side has gaps the other does not.
+    preview: {fileID: 21300000, guid: 92efe97820e0c9240b7c39bd03b70c35, type: 3}
+    routeLength: 1358.5
+    checkpoints: 3
+    turrets: 0
+    pursuers: 0
+  - sceneName: Level04_OverheadTransit
+    title: 04 / Overhead Transit
+    description: The floor route is broken. Walk the ceilings and flip back down onto the raised decks.
+    preview: {fileID: 21300000, guid: d207ffe21b3480e47bf44379b761d5a9, type: 3}
+    routeLength: 994
+    checkpoints: 3
+    turrets: 0
+    pursuers: 0
+  - sceneName: Level05_SecurityCrossfire
+    title: 05 / Security Crossfire
+    description: Laser turrets track you, lock on and fire. Change direction during the lock or break line of sight behind cover.
+    preview: {fileID: 21300000, guid: 5e7faf0ccdf54e248b0331e0d18dd4f9, type: 3}
+    routeLength: 921
+    checkpoints: 3
+    turrets: 21
+    pursuers: 0
+  - sceneName: Level06_MaintenancePursuit
+    title: 06 / Maintenance Pursuit
+    description: Maintenance units wake when you get close, chase hard and lunge. Sprint, jump the gaps and use the walls to escape.
+    preview: {fileID: 21300000, guid: 720c4a90867be944bac1edbe15d4869f, type: 3}
+    routeLength: 985
+    checkpoints: 3
+    turrets: 0
+    pursuers: 10
+  - sceneName: Level07_ArrayTraversal
+    title: 07 / Array Traversal
+    description: 'An exposed relay array: offset hops, wall runs, gravity flips and turret-guarded landings.'
+    preview: {fileID: 21300000, guid: 64604f43a2e4a16458e90606a8dad62c, type: 3}
+    routeLength: 1031.5
+    checkpoints: 3
+    turrets: 4
+    pursuers: 0
+  - sceneName: Level08_ReactorRelay
+    title: 08 / Reactor Relay
+    description: Cross the reactor through laser yards, gravity flips and pursuit halls.
+    preview: {fileID: 21300000, guid: 7b965cfa88119564bbbeb71974fa88a4, type: 3}
+    routeLength: 1133.5
+    checkpoints: 3
+    turrets: 13
+    pursuers: 5
+  - sceneName: Level09_LastDeparture
+    title: 09 / Last Departure
+    description: The final gauntlet combines every movement tool with crossfire and pursuit. Reach the departure gate.
+    preview: {fileID: 21300000, guid: fcf39c1bc87117f40bb3ff66d9b1f330, type: 3}
+    routeLength: 1538.5
+    checkpoints: 4
+    turrets: 8
+    pursuers: 7
+  menuBackground: {fileID: 21300000, guid: fdd931c31f5fa39498c9fec972f0e51f, type: 3}
+  interfacePrefab: {fileID: 1200186407160702825, guid: d1727322ac36c57419cb516b89f7bd7b, type: 3}
+  audioPrefab: {fileID: 6075256018467620515, guid: ca68c9ecbf2b870448c8fffe1530ccfc, type: 3}
+  menuScene: MainMenu

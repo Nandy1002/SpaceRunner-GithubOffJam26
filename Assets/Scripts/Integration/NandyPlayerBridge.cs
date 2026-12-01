@@ -15,6 +15,11 @@ namespace SpaceRunner
         private IDisposable gravityPointer;
         private Vector3 spawnPosition, initialGravity;
         private Quaternion spawnRotation;
+        public void SetRespawnPose(Vector3 position, Quaternion rotation)
+        {
+            spawnPosition = position;
+            spawnRotation = rotation;
+        }
         public void Initialize(GameSession gameSession, WatchController watchController, FirstPersonController playerController, PlayerSettings playerSettings)
         {
             session = gameSession; watch = watchController; player = playerController; settings = playerSettings;
@@ -54,7 +59,7 @@ namespace SpaceRunner
         {
             if (input == null) return;
             player.mouseSensitivity = settings.LookSensitivity;
-            if (input.TabHeld) gravityPointer ??= session.PointerRequests.Acquire();
+            if (input.GravityWheelEnabled && input.TabHeld) gravityPointer ??= session.PointerRequests.Acquire();
             else ReleaseGravityPointer();
         }
         private void ReleaseGravityPointer() { var lease = gravityPointer; gravityPointer = null; lease?.Dispose(); }

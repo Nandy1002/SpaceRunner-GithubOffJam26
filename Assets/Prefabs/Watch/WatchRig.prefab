@@ -339,6 +339,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5060828493189903218}
     m_Modifications:
+    - target: {fileID: 8283775218516411, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 1cc86f33d5d4bc2439e10a53618941db, type: 3}
+    - target: {fileID: 95529432405686023, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 1cc86f33d5d4bc2439e10a53618941db, type: 3}
     - target: {fileID: 160751120999319927, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -355,6 +363,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 396268948040154944, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
     - target: {fileID: 562958131601926453, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -363,6 +375,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 867484771844410007, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
+    - target: {fileID: 973690528106218264, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
     - target: {fileID: 1078815152551005522, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -375,6 +395,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 1573091530822738876, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
     - target: {fileID: 1654388309538630279, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -387,6 +411,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 1760658416900651882, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
     - target: {fileID: 1810680991580832949, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -571,6 +599,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6350249774453941074, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
     - target: {fileID: 6355336319963074135, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -579,6 +611,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 6780801233493347262, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
     - target: {fileID: 7054780417231654622, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -591,6 +627,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 7654213799900013772, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
+    - target: {fileID: 7677874738621051340, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: e076baf62697a1643b3343f269ceab37, type: 3}
     - target: {fileID: 7690020606453247809, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
@@ -599,6 +643,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 7933177116272135392, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 1cc86f33d5d4bc2439e10a53618941db, type: 3}
     - target: {fileID: 8440140499916895163, guid: 9e45d2a004557fa4aaaa6ee4724b7bc6, type: 3}
       propertyPath: m_Layer
       value: 30
